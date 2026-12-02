@@ -1,52 +1,43 @@
+#include "alg_part1.h"
+#include <iostream>
+#include <sstream>
 #define CATCH_CONFIG_MAIN // Tells Catch2 to provide a main() function
 #include <catch2/catch_all.hpp>
 #include <fstream>
 #include <string>
 
-using namespace std;
-
-// Change me or remove me to appropriately test part1 of this assignment
-TEST_CASE("Test case 1 description goes here", "[tag1]")
+TEST_CASE("Test parsing", "[parser]")
 {
-	// Setup: An example using a resource file - Keep, change, or remove as needed.
-	int x = 10;
-	ifstream file("../resources/100ints.txt");
-	REQUIRE(file.is_open());
+    SECTION("example1")
+    {
+        std::cerr << "starting test..." << std::endl;
+        std::string example = "package1 : dep1 dep2\npackage2 :\npackage3 : dep3 dep1\ndep3 : dep4\n";
 
-	// Each SECTION runs independently, with fresh setup.
-	SECTION("Section 1")
-	{
-		int y;
-		file >> y;
-		CHECK(y == -492);
+        std::cerr << "  building `expected` graph" << std::endl;
+        Revdeps expected;
+        {
+            Revdeps &g = expected;
+            g.V(7);
+            int dep1 = g.add_vertex("dep1");
+            int dep2 = g.add_vertex("dep2");
+            int dep3 = g.add_vertex("dep3");
+            int dep4 = g.add_vertex("dep4");
+            int package1 = g.add_vertex("package1");
+            int package2 = g.add_vertex("package2");
+            int package3 = g.add_vertex("package3");
+            g.add_edge(package1, dep1);
+            g.add_edge(package1, dep2);
+            g.add_edge(package3, dep1);
+            g.add_edge(package3, dep3);
+            g.add_edge(dep3, dep4);
+        }
 
-		CHECK(x - 4 == 6.);
-		CHECK(!false);
-		CHECK(x == 10);
-	}
+        std::cerr << "  parsing `actual` graph" << std::endl;
+        std::istringstream ss(example);
+        Revdeps actual;
+        ss >> actual;
 
-	SECTION("Section 2")
-	{
-		int z;
-		file >> z;
-		CHECK(z == -492);
-
-		CHECK_FALSE(false);
-		CHECK(x != 1);
-	}
-
-	// Teardown
-	file.close();
-}
-
-// Change me or remove me to appropriately test part1 of this assignment
-TEST_CASE("Test case 2 description goes here", "[tag2]")
-{
-	CHECK(true);
-}
-
-// Change me or remove me to appropriately test part1 of this assignment
-TEST_CASE("Test case 3 description goes here", "[tag2]")
-{
-	CHECK_FALSE(false);
+        std::cerr << "  checking equality" << std::endl;
+        CHECK(expected == actual);
+    }
 }

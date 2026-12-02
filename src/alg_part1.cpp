@@ -7,13 +7,13 @@
 #include <string>
 #include <vector>
 
-int Revdeps::add_vertex(std::string package_name) {
+int DepGraph::add_vertex(std::string package_name) {
     int v = _package_names.size();
     _package_names.push_back(package_name);
     return v;
 }
 
-bool Revdeps::operator==(Revdeps &other) {
+bool DepGraph::operator==(DepGraph &other) {
     return _V == other._V && _E == other._E && *_adj == *other._adj && _package_names == other._package_names;
 }
 
@@ -56,7 +56,7 @@ std::map<std::string, std::set<std::string>> read_graph_raw(std::istream &in) {
 }
 
 // adapted from alg_graphs.h to handle string vertex names
-std::ostream &operator<<(std::ostream &out, const Revdeps &g) {
+std::ostream &operator<<(std::ostream &out, const DepGraph &g) {
     out << g._V << std::endl
         << g._E << std::endl;
     std::string name;
@@ -81,14 +81,7 @@ std::ostream &operator<<(std::ostream &out, const Revdeps &g) {
     return out;
 }
 
-// parse a file representing a dependency graph and return the corresponding reverse dependency graph
-//
-// the code is not very efficient, but it's not the focus of the assignment so that's fine
-//
-// format:
-// - each line is a package name follow by a colon followed by a space separated list of the package's dependencies
-// - NOTE: there must be a space before the colon to parse correctly
-std::istream &operator>>(std::istream &in, Revdeps &g) {
+std::istream &operator>>(std::istream &in, DepGraph &g) {
     std::map<std::string, std::set<std::string>> adj = read_graph_raw(in);
     g.V(adj.size());
     g._package_names.resize(adj.size(), "unknown");

@@ -6,7 +6,7 @@
 #include <vector>
 #include "alg_graphs.h"
 
-class Revdeps : public Digraph {
+class DepGraph : public Digraph {
 private:
     // map from vertex to package name
     std::vector<std::string> _package_names;
@@ -15,12 +15,12 @@ public:
     // return the vertex index
     int add_vertex(std::string);
 
-    bool operator==(Revdeps &);
-    friend std::ostream &operator<<(std::ostream &out, const Revdeps &g);
-    friend std::istream &operator>>(std::istream &in, Revdeps &g);
+    bool operator==(DepGraph &);
+    friend std::ostream &operator<<(std::ostream &out, const DepGraph &g);
+    friend std::istream &operator>>(std::istream &in, DepGraph &g);
 };
 
-// parse a file representing a dependency graph and return the corresponding reverse dependency graph
+// parse a file representing a dependency graph
 //
 // the code is not very efficient, but it's not the focus of the assignment so that's fine
 //

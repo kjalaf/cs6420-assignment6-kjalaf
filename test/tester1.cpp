@@ -14,9 +14,9 @@ TEST_CASE("Test parsing", "[parser]")
         std::string example = "package1 : dep1 dep2\npackage2 :\npackage3 : dep3 dep1\ndep3 : dep4\n";
 
         std::cerr << "  building `expected` graph" << std::endl;
-        Revdeps expected;
+        DepGraph expected;
         {
-            Revdeps &g = expected;
+            DepGraph &g = expected;
             g.V(7);
             int dep1 = g.add_vertex("dep1");
             int dep2 = g.add_vertex("dep2");
@@ -34,7 +34,7 @@ TEST_CASE("Test parsing", "[parser]")
 
         std::cerr << "  parsing `actual` graph" << std::endl;
         std::istringstream ss(example);
-        Revdeps actual;
+        DepGraph actual;
         ss >> actual;
 
         std::cerr << "  checking equality" << std::endl;

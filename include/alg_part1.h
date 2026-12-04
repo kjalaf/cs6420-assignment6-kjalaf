@@ -67,4 +67,13 @@ public:
     friend std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g);
 };
 
+// topological sort based on breadth-first search
+// this is based on the same principle as [Kahn's algorithm](https://en.wikipedia.org/wiki/Topological_sorting#Kahn's_algorithm)
+// but doesn't mutate the graph
+//
+// assumes the graph is a DAG with no self-loops
+//
+// (copied from assignment 2)
+std::vector<int> toposort_bfs(Digraph &graph);
+
 #endif // alg_part1_h_INCLUDED

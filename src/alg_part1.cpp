@@ -249,3 +249,42 @@ std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g) {
 
     return out;
 }
+
+std::vector<int> toposort_bfs(Digraph &graph) {
+    // precondition: graph is acyclic and has no self loops
+
+    int vertex_count = graph.BaseGraph::V();
+
+    // find how many incoming edges for each vertex
+    std::vector<int> incoming_edge_count(vertex_count, 0);
+    for (int v = 0; v < vertex_count; v++) {
+        incoming_edge_count[v] = graph.in_degree(v);
+    }
+
+    // initialize the queue with nodes with no incoming edges
+    std::deque<int> q;
+    for (int v = 0; v < vertex_count; v++) {
+        if (incoming_edge_count[v] == 0) {
+            q.push_back(v);
+        }
+    }
+
+    // modified breadth-first search
+    std::vector<int> result;
+    while (!q.empty()) {
+        // pop the next vertex and add to the output
+        int u = q.front();
+        q.pop_front();
+        result.push_back(u);
+
+        // add next vertices to queue
+        for (int v : graph.adj(u)) {
+            incoming_edge_count[v]--;
+            if (incoming_edge_count[v] == 0) {
+                q.push_back(v);
+            }
+        }
+    }
+
+    return result;
+}

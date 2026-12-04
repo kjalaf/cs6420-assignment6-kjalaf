@@ -1,5 +1,6 @@
 #include "alg_part1.h"
 #include "alg_graphs.h"
+#include <algorithm>
 #include <iostream>
 #include <map>
 #include <set>
@@ -115,4 +116,136 @@ std::istream &operator>>(std::istream &in, DepGraph &g) {
     }
 
     return in;
+}
+
+struct TarjanVertexData {
+    int lowlink;
+    int number;
+    bool in_stack;
+
+    TarjanVertexData() {
+        lowlink = -1;
+        number = -1;
+        in_stack = false;
+    }
+};
+
+struct TarjanAlgorithmState {
+    DepGraph &g;
+    std::vector<int> stack;
+    std::vector<TarjanVertexData> data;
+    std::vector<std::vector<int>> components;
+    std::vector<int> component_of_vertex;
+    int i;
+
+    TarjanAlgorithmState(DepGraph &g) : g(g) {
+        stack = std::vector<int>();
+        data = std::vector<TarjanVertexData>(g.BaseGraph::V());
+        components = std::vector<std::vector<int>>();
+        component_of_vertex = std::vector<int>(g.BaseGraph::V(), -1);
+        i = 0;
+    }
+
+    void strong_connect(int v);
+};
+
+void TarjanAlgorithmState::strong_connect(int v) {
+    i += 1;
+    data[v].lowlink = i;
+    data[v].number = i;
+
+    stack.push_back(v);
+    data[v].in_stack = true;
+
+    for (int w : g.adj(v)) {
+        if (data[w].number < 0) {
+            // w has not been assigned to a component yet
+
+            strong_connect(w);
+            data[v].lowlink = std::min(data[v].lowlink, data[w].number);
+        } else if (data[w].number < data[v].number) {
+            // w was assigned to a previously constructed component
+
+            if (data[v].in_stack) {
+                // w is in the stack, i.e. still being processed
+                data[v].lowlink = std::min(data[v].lowlink, data[w].number);
+            }
+        }
+    }
+
+    if (data[v].lowlink == data[v].number) {
+        // v is the root of a component, i.e. the lowest-index vertex in the component
+
+        // start a new component
+        int current_component = components.size();
+        components.push_back(std::vector<int>());
+        while (!stack.empty() && data[stack.back()].number >= data[v].number) {
+            // pop w
+            int w = stack.back();
+            stack.pop_back();
+            data[w].in_stack = false;
+
+            // put it in the current component
+            components.back().push_back(w);
+            component_of_vertex[w] = current_component;
+        }
+    }
+}
+
+DepsGraphComponents DepGraph::strongly_connected_components() {
+    DepsGraphComponents result;
+
+    {
+        TarjanAlgorithmState state(*this);
+        for (int v = 0; v < _V; ++v) {
+            if (state.data[v].number < 0) {
+                state.strong_connect(v);
+            }
+        }
+
+        result.set_components(state.components, state.component_of_vertex);
+    }
+
+    // track which edges have been added to reduce redundancy
+    std::vector<std::set<int>> edges(result.BaseGraph::V());
+
+    for (int component = 0; component < result.BaseGraph::V(); ++component) {
+        for (int v : result.members(component)) {
+            for (int w : adj(v)) {
+                int component2 = result.component(w);
+                if (component != component2 && !edges[component].contains(component2)) {
+                    result.add_edge(component, component2);
+                    edges[component].insert(component2);
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
+// adapted from alg_graphs.h to handle string vertex names
+std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g) {
+    {
+        const Digraph &digraph = g;
+        out << digraph;
+    }
+
+    out << "components: [";
+    for (auto members : g.components) {
+        out << "[";
+        for (auto v : members) {
+            out << v << ",";
+        }
+        out << "]";
+    }
+    out << "]" << std::endl;
+
+    out << "component_of_vertex: [";
+    for (auto component : g.component_of_vertex) {
+        out << component << ",";
+    }
+    out << "]" << std::endl;
+
+    return out;
 }

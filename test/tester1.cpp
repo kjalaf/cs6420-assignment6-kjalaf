@@ -6,7 +6,7 @@
 #include <fstream>
 #include <string>
 
-TEST_CASE("Test parsing", "[parser]")
+TEST_CASE("Parsing", "[parsing]")
 {
     SECTION("example1")
     {
@@ -38,6 +38,142 @@ TEST_CASE("Test parsing", "[parser]")
         ss >> actual;
 
         std::cerr << "  checking equality" << std::endl;
+        CHECK(expected == actual);
+    }
+}
+
+TEST_CASE("Strongly connected components", "[scc]")
+{
+    SECTION("two-vertex loop")
+    {
+        std::string example = "a : b\nb : a\n";
+
+        DepGraph g;
+        {
+            g.V(2);
+            int a = g.add_vertex("a");
+            int b = g.add_vertex("b");
+            g.add_edge(a, b);
+            g.add_edge(b, a);
+        }
+        DepsGraphComponents actual = g.strongly_connected_components();
+
+        DepsGraphComponents expected;
+        {
+            std::vector<std::vector<int>> expected_components = {
+                { 1, 0 },
+            };
+            std::vector<int> expected_component_of_vertex = {
+                0,
+                0,
+            };
+            expected.set_components(expected_components, expected_component_of_vertex);
+        }
+
+        CHECK(expected == actual);
+    }
+
+    SECTION("vertex pointing to two-vertex loop")
+    {
+        std::cerr << "starting test..." << std::endl;
+        std::string example = "a : b\nb : c\nc : b\n";
+
+        std::cerr << "  building `expected` graph" << std::endl;
+        DepGraph g;
+        {
+            g.V(3);
+            int a = g.add_vertex("a");
+            int b = g.add_vertex("b");
+            int c = g.add_vertex("c");
+            g.add_edge(a, b);
+            g.add_edge(b, c);
+            g.add_edge(c, b);
+        }
+        DepsGraphComponents actual = g.strongly_connected_components();
+
+        DepsGraphComponents expected;
+        {
+            std::vector<std::vector<int>> expected_components = {
+                { 2, 1 },
+                { 0 },
+            };
+            std::vector<int> expected_component_of_vertex = {
+                1,
+                0,
+                0,
+            };
+            expected.set_components(expected_components, expected_component_of_vertex);
+            expected.add_edge(1, 0);
+        }
+
+        CHECK(expected == actual);
+    }
+
+    SECTION("three isolated vertices")
+    {
+        std::string example = "a :\nb :\nc :\n";
+
+        DepGraph g;
+        {
+            g.V(3);
+            int a = g.add_vertex("a");
+            int b = g.add_vertex("b");
+            int c = g.add_vertex("c");
+        }
+        DepsGraphComponents actual = g.strongly_connected_components();
+
+        DepsGraphComponents expected;
+        {
+            std::vector<std::vector<int>> expected_components = {
+                { 0 },
+                { 1 },
+                { 2 },
+            };
+            std::vector<int> expected_component_of_vertex = {
+                0,
+                1,
+                2,
+            };
+            expected.set_components(expected_components, expected_component_of_vertex);
+        }
+
+        CHECK(expected == actual);
+    }
+
+    SECTION("three-vertex chain")
+    {
+        std::cerr << "starting test..." << std::endl;
+        std::string example = "a :\nb :\nc :\n";
+
+        std::cerr << "  building `expected` graph" << std::endl;
+        DepGraph g;
+        {
+            g.V(3);
+            int a = g.add_vertex("a");
+            int b = g.add_vertex("b");
+            int c = g.add_vertex("c");
+            g.add_edge(a, b);
+            g.add_edge(b, c);
+        }
+        DepsGraphComponents actual = g.strongly_connected_components();
+
+        DepsGraphComponents expected;
+        {
+            std::vector<std::vector<int>> expected_components = {
+                { 2 },
+                { 1 },
+                { 0 },
+            };
+            std::vector<int> expected_component_of_vertex = {
+                2,
+                1,
+                0,
+            };
+            expected.set_components(expected_components, expected_component_of_vertex);
+            expected.add_edge(2, 1);
+            expected.add_edge(1, 0);
+        }
+
         CHECK(expected == actual);
     }
 }

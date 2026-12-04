@@ -6,6 +6,9 @@
 #include <vector>
 #include "alg_graphs.h"
 
+class DepsGraphComponents;
+
+// a dependency graph, which is a digraph with strings attached to each vertex
 class DepGraph : public Digraph {
 private:
     // map from vertex to package name
@@ -14,6 +17,8 @@ public:
     // add a new package with the name
     // return the vertex index
     int add_vertex(std::string);
+
+    DepsGraphComponents strongly_connected_components();
 
     bool operator==(DepGraph &);
     friend std::ostream &operator<<(std::ostream &out, const DepGraph &g);
@@ -27,6 +32,39 @@ public:
 // format:
 // - each line is a package name follow by a colon followed by a space separated list of the package's dependencies
 // - NOTE: there must be a space before the colon to parse correctly
-std::istream &operator>>(std::istream &in, BaseGraph &g);
+std::istream &operator>>(std::istream &in, DepGraph &g);
+
+// the strongly connected components of any digraph
+class DepsGraphComponents : public Digraph {
+private:
+    // map from the vertex index to a list of original vertices in the component
+    std::vector<std::vector<int>> components;
+    // map from an original vertex to its component
+    std::vector<int> component_of_vertex;
+public:
+    void set_components(std::vector<std::vector<int>> components, std::vector<int> component_of_vertex) {
+        this->components = components;
+        this->component_of_vertex = component_of_vertex;
+        V(this->components.size());
+    }
+
+    const std::vector<int> &members(int component) {
+        return components[component];
+    }
+
+    int component(int v) {
+        return component_of_vertex[v];
+    }
+
+    bool operator==(DepsGraphComponents &other) {
+        return _V == other._V &&
+            _E == other._E &&
+            *_adj == *other._adj &&
+            components == other.components &&
+            component_of_vertex == other.component_of_vertex;
+    }
+
+    friend std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g);
+};
 
 #endif // alg_part1_h_INCLUDED

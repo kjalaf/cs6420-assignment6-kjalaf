@@ -8,15 +8,18 @@
 
 class DepsGraphComponents;
 
-// a dependency graph, which is a digraph with strings attached to each vertex
+// a dependency graph, which is a digraph with...
+// - strings attached to each vertex (the package names)
+// - bools attached to each vertex (to mark it as explicit or dependency)
 class DepGraph : public Digraph {
 private:
     // map from vertex to package name
     std::vector<std::string> _package_names;
+    std::vector<bool> _is_explicit;
 public:
-    // add a new package with the name
+    // add a new package with the name and whether it's explicitly installed
     // return the vertex index
-    int add_vertex(std::string);
+    int add_package(std::string, bool);
 
     DepsGraphComponents strongly_connected_components();
 

@@ -8,20 +8,25 @@
 #include <string>
 #include <vector>
 
-int DepGraph::add_vertex(std::string package_name) {
+int DepGraph::add_package(std::string package_name, bool is_explicit) {
     int v = _package_names.size();
     _package_names.push_back(package_name);
+    _is_explicit.push_back(is_explicit);
     return v;
 }
 
 bool DepGraph::operator==(DepGraph &other) {
-    return _V == other._V && _E == other._E && *_adj == *other._adj && _package_names == other._package_names;
+    return _V == other._V &&
+        _E == other._E &&
+        *_adj == *other._adj &&
+        _package_names == other._package_names &&
+        _is_explicit == other._is_explicit;
 }
 
 // parse a file into a `map` representing a dependency graph
 // adapted from alg_graphs.h to handle string vertex names
-std::map<std::string, std::set<std::string>> read_graph_raw(std::istream &in) {
-    std::map<std::string, std::set<std::string>> adj;
+std::map<std::string, std::pair<std::set<std::string>, bool>> read_graph_raw(std::istream &in) {
+    std::map<std::string, std::pair<std::set<std::string>, bool>> adj;
 
     std::string line;
     while (std::getline(in, line)) {
@@ -31,12 +36,20 @@ std::map<std::string, std::set<std::string>> read_graph_raw(std::istream &in) {
         std::string package_name;
         ss >> package_name;
 
+        // read whether it's explicit or dependency
+        std::string package_type;
+        ss >> package_type;
+        bool is_explicit = false;
+        if (package_type == "explicit") {
+            is_explicit = true;
+        }
+
         // get the dependency list
         if (!adj.contains(package_name)) {
             std::set<std::string> deps;
-            adj[package_name] = deps;
+            adj[package_name] = std::make_pair(deps, is_explicit);
         }
-        std::set<std::string> &deps = adj[package_name];
+        auto &deps = adj[package_name];
 
         // read the colon
         char colon;
@@ -45,10 +58,10 @@ std::map<std::string, std::set<std::string>> read_graph_raw(std::istream &in) {
         // read the dependency list
         std::string dep;
         while (ss >> dep) {
-            deps.insert(dep);
+            deps.first.insert(dep);
             if (!adj.contains(dep)) {
                 std::set<std::string> xs;
-                adj[dep] = xs;
+                adj[dep].first = xs;
             }
         }
     }
@@ -67,7 +80,13 @@ std::ostream &operator<<(std::ostream &out, const DepGraph &g) {
         } else {
             name = "unknown2";
         }
-        out << name << " : ";
+        out << name << ' ';
+        if (g._is_explicit[v]) {
+            out << "explicit";
+        } else {
+            out << "dep";
+        }
+        out << " : ";
         for (int w : g._adj[v]) {
             if (w < g._package_names.size()) {
                 name = g._package_names[w];
@@ -83,14 +102,16 @@ std::ostream &operator<<(std::ostream &out, const DepGraph &g) {
 }
 
 std::istream &operator>>(std::istream &in, DepGraph &g) {
-    std::map<std::string, std::set<std::string>> adj = read_graph_raw(in);
+    std::map<std::string, std::pair<std::set<std::string>, bool>> adj = read_graph_raw(in);
     g.V(adj.size());
     g._package_names.resize(adj.size(), "unknown");
+    g._is_explicit.resize(adj.size(), false);
 
     std::map<std::string, int> indices;
     for (auto kv : adj) {
         std::string package_name = kv.first;
-        std::set<std::string> &deps = kv.second;
+        std::set<std::string> &deps = kv.second.first;
+        bool is_explicit = kv.second.second;
 
         int v;
         if (indices.contains(package_name)) {
@@ -99,6 +120,7 @@ std::istream &operator>>(std::istream &in, DepGraph &g) {
             v = indices.size();
             indices[package_name] = v;
             g._package_names[v] = package_name;
+            g._is_explicit[v] = is_explicit;
         }
 
         for (const std::string &dep : deps) {
@@ -224,7 +246,7 @@ DepsGraphComponents DepGraph::strongly_connected_components() {
     return result;
 }
 
-// adapted from alg_graphs.h to handle string vertex names
+// adapted from alg_graphs.h to handle component data
 std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g) {
     {
         const Digraph &digraph = g;

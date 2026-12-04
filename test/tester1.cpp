@@ -11,20 +11,20 @@ TEST_CASE("Parsing", "[parsing]")
     SECTION("example1")
     {
         std::cerr << "starting test..." << std::endl;
-        std::string example = "package1 : dep1 dep2\npackage2 :\npackage3 : dep3 dep1\ndep3 : dep4\n";
+        std::string example = "package1 explicit : dep1 dep2\npackage2 explicit :\npackage3 explicit : dep3 dep1\ndep3 dep : dep4\n";
 
         std::cerr << "  building `expected` graph" << std::endl;
         DepGraph expected;
         {
             DepGraph &g = expected;
             g.V(7);
-            int dep1 = g.add_vertex("dep1");
-            int dep2 = g.add_vertex("dep2");
-            int dep3 = g.add_vertex("dep3");
-            int dep4 = g.add_vertex("dep4");
-            int package1 = g.add_vertex("package1");
-            int package2 = g.add_vertex("package2");
-            int package3 = g.add_vertex("package3");
+            int dep1 = g.add_package("dep1", false);
+            int dep2 = g.add_package("dep2", false);
+            int dep3 = g.add_package("dep3", false);
+            int dep4 = g.add_package("dep4", false);
+            int package1 = g.add_package("package1", true);
+            int package2 = g.add_package("package2", true);
+            int package3 = g.add_package("package3", true);
             g.add_edge(package1, dep1);
             g.add_edge(package1, dep2);
             g.add_edge(package3, dep1);
@@ -40,19 +40,97 @@ TEST_CASE("Parsing", "[parsing]")
         std::cerr << "  checking equality" << std::endl;
         CHECK(expected == actual);
     }
+
+    SECTION("two-vertex loop")
+    {
+        std::string example = "a explicit : b\nb dep : a\n";
+
+        DepGraph expected;
+        {
+            expected.V(2);
+            int a = expected.add_package("a", true);
+            int b = expected.add_package("b", false);
+            expected.add_edge(a, b);
+            expected.add_edge(b, a);
+        }
+
+        std::istringstream ss(example);
+        DepGraph actual;
+        ss >> actual;
+
+        CHECK(expected == actual);
+    }
+
+    SECTION("vertex pointing to two-vertex loop")
+    {
+        std::string example = "a dep : b\nb dep : c\nc dep : b\n";
+
+        DepGraph expected;
+        {
+            expected.V(3);
+            int a = expected.add_package("a", false);
+            int b = expected.add_package("b", false);
+            int c = expected.add_package("c", false);
+            expected.add_edge(a, b);
+            expected.add_edge(b, c);
+            expected.add_edge(c, b);
+        }
+
+        std::istringstream ss(example);
+        DepGraph actual;
+        ss >> actual;
+
+        CHECK(expected == actual);
+    }
+
+    SECTION("three isolated vertices")
+    {
+        std::string example = "a explicit :\nb explicit :\nc explicit :\n";
+
+        DepGraph expected;
+        {
+            expected.V(3);
+            int a = expected.add_package("a", true);
+            int b = expected.add_package("b", true);
+            int c = expected.add_package("c", true);
+        }
+
+        std::istringstream ss(example);
+        DepGraph actual;
+        ss >> actual;
+
+        CHECK(expected == actual);
+    }
+
+    SECTION("three-vertex chain")
+    {
+        std::string example = "a explicit :\nb explicit :\nc explicit :\n";
+
+        DepGraph expected;
+        {
+            expected.V(3);
+            int a = expected.add_package("a", true);
+            int b = expected.add_package("b", true);
+            int c = expected.add_package("c", true);
+        }
+
+        std::istringstream ss(example);
+        DepGraph actual;
+        ss >> actual;
+
+        CHECK(expected == actual);
+    }
 }
 
 TEST_CASE("Strongly connected components", "[scc]")
 {
     SECTION("two-vertex loop")
     {
-        std::string example = "a : b\nb : a\n";
-
         DepGraph g;
         {
             g.V(2);
-            int a = g.add_vertex("a");
-            int b = g.add_vertex("b");
+            int a = g.add_package("a", true);
+            int b = g.add_package("b", false);
             g.add_edge(a, b);
             g.add_edge(b, a);
         }
@@ -75,16 +153,12 @@ TEST_CASE("Strongly connected components", "[scc]")
 
     SECTION("vertex pointing to two-vertex loop")
     {
-        std::cerr << "starting test..." << std::endl;
-        std::string example = "a : b\nb : c\nc : b\n";
-
-        std::cerr << "  building `expected` graph" << std::endl;
         DepGraph g;
         {
             g.V(3);
-            int a = g.add_vertex("a");
-            int b = g.add_vertex("b");
-            int c = g.add_vertex("c");
+            int a = g.add_package("a", false);
+            int b = g.add_package("b", false);
+            int c = g.add_package("c", false);
             g.add_edge(a, b);
             g.add_edge(b, c);
             g.add_edge(c, b);
@@ -111,14 +185,12 @@ TEST_CASE("Strongly connected components", "[scc]")
 
     SECTION("three isolated vertices")
     {
-        std::string example = "a :\nb :\nc :\n";
-
         DepGraph g;
         {
             g.V(3);
-            int a = g.add_vertex("a");
-            int b = g.add_vertex("b");
-            int c = g.add_vertex("c");
+            int a = g.add_package("a", true);
+            int b = g.add_package("b", true);
+            int c = g.add_package("c", true);
         }
         DepsGraphComponents actual = g.strongly_connected_components();
 
@@ -142,16 +214,12 @@ TEST_CASE("Strongly connected components", "[scc]")
 
     SECTION("three-vertex chain")
     {
-        std::cerr << "starting test..." << std::endl;
-        std::string example = "a :\nb :\nc :\n";
-
-        std::cerr << "  building `expected` graph" << std::endl;
         DepGraph g;
         {
             g.V(3);
-            int a = g.add_vertex("a");
-            int b = g.add_vertex("b");
-            int c = g.add_vertex("c");
+            int a = g.add_package("a", true);
+            int b = g.add_package("b", true);
+            int c = g.add_package("c", true);
             g.add_edge(a, b);
             g.add_edge(b, c);
         }

@@ -11,8 +11,25 @@
 int DepGraph::add_package(std::string package_name, bool is_explicit) {
     int v = _package_names.size();
     _package_names.push_back(package_name);
+    _package_vertices[package_name] = v;
     _is_explicit.push_back(is_explicit);
     return v;
+}
+
+// adapted from alg_graphs.h to handle package names and stuff
+DepGraph DepGraph::reverse() {
+    DepGraph r;
+    r.V(BaseGraph::V());
+    for (int v = 0; v < BaseGraph::V(); v++) {
+        for (int w : this->adj(v)) {
+            r.add_edge(w, v);
+        }
+    }
+
+    r._package_names = _package_names;
+    r._is_explicit = _is_explicit;
+
+    return r;
 }
 
 bool DepGraph::operator==(DepGraph &other) {
@@ -20,6 +37,7 @@ bool DepGraph::operator==(DepGraph &other) {
         _E == other._E &&
         *_adj == *other._adj &&
         _package_names == other._package_names &&
+        _package_vertices == other._package_vertices &&
         _is_explicit == other._is_explicit;
 }
 
@@ -120,6 +138,7 @@ std::istream &operator>>(std::istream &in, DepGraph &g) {
             v = indices.size();
             indices[package_name] = v;
             g._package_names[v] = package_name;
+            g._package_vertices[package_name] = v;
             g._is_explicit[v] = is_explicit;
         }
 
@@ -131,6 +150,7 @@ std::istream &operator>>(std::istream &in, DepGraph &g) {
                 w = indices.size();
                 indices[dep] = w;
                 g._package_names[w] = dep;
+                g._package_vertices[dep] = w;
             }
 
             g.add_edge(v, w);
@@ -270,43 +290,4 @@ std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g) {
     out << "]" << std::endl;
 
     return out;
-}
-
-std::vector<int> toposort_bfs(Digraph &graph) {
-    // precondition: graph is acyclic and has no self loops
-
-    int vertex_count = graph.BaseGraph::V();
-
-    // find how many incoming edges for each vertex
-    std::vector<int> incoming_edge_count(vertex_count, 0);
-    for (int v = 0; v < vertex_count; v++) {
-        incoming_edge_count[v] = graph.in_degree(v);
-    }
-
-    // initialize the queue with nodes with no incoming edges
-    std::deque<int> q;
-    for (int v = 0; v < vertex_count; v++) {
-        if (incoming_edge_count[v] == 0) {
-            q.push_back(v);
-        }
-    }
-
-    // modified breadth-first search
-    std::vector<int> result;
-    while (!q.empty()) {
-        // pop the next vertex and add to the output
-        int u = q.front();
-        q.pop_front();
-        result.push_back(u);
-
-        // add next vertices to queue
-        for (int v : graph.adj(u)) {
-            incoming_edge_count[v]--;
-            if (incoming_edge_count[v] == 0) {
-                q.push_back(v);
-            }
-        }
-    }
-
-    return result;
 }

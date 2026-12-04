@@ -2,6 +2,7 @@
 #define alg_part1_h_INCLUDED
 
 #include <istream>
+#include <map>
 #include <string.h>
 #include <vector>
 #include "alg_graphs.h"
@@ -15,11 +16,16 @@ class DepGraph : public Digraph {
 private:
     // map from vertex to package name
     std::vector<std::string> _package_names;
+    // map from package name to vertex
+    std::map<std::string, int> _package_vertices;
+    // is the package explicit or implicit?
     std::vector<bool> _is_explicit;
 public:
     // add a new package with the name and whether it's explicitly installed
     // return the vertex index
     int add_package(std::string, bool);
+
+    DepGraph reverse();
 
     DepsGraphComponents strongly_connected_components();
 
@@ -69,14 +75,5 @@ public:
 
     friend std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g);
 };
-
-// topological sort based on breadth-first search
-// this is based on the same principle as [Kahn's algorithm](https://en.wikipedia.org/wiki/Topological_sorting#Kahn's_algorithm)
-// but doesn't mutate the graph
-//
-// assumes the graph is a DAG with no self-loops
-//
-// (copied from assignment 2)
-std::vector<int> toposort_bfs(Digraph &graph);
 
 #endif // alg_part1_h_INCLUDED

@@ -250,7 +250,8 @@ TEST_CASE("Strongly connected components", "[scc]")
                 0,
                 0,
             };
-            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex));
+            std::vector<bool> expected_is_explicit = { true };
+            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex), std::move(expected_is_explicit));
         }
 
         CHECK(expected == actual);
@@ -283,7 +284,8 @@ TEST_CASE("Strongly connected components", "[scc]")
                 0,
                 0,
             };
-            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex));
+            std::vector<bool> expected_is_explicit = { false, false };
+            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex), std::move(expected_is_explicit));
             expected.add_edge(1, 0);
         }
 
@@ -317,7 +319,8 @@ TEST_CASE("Strongly connected components", "[scc]")
                 1,
                 1,
             };
-            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex));
+            std::vector<bool> expected_is_explicit = { false, false };
+            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex), std::move(expected_is_explicit));
             expected.add_edge(1, 0);
         }
 
@@ -349,7 +352,8 @@ TEST_CASE("Strongly connected components", "[scc]")
                 1,
                 2,
             };
-            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex));
+            std::vector<bool> expected_is_explicit = { true, true, true };
+            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex), std::move(expected_is_explicit));
         }
 
         CHECK(expected == actual);
@@ -382,7 +386,8 @@ TEST_CASE("Strongly connected components", "[scc]")
                 1,
                 0,
             };
-            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex));
+            std::vector<bool> expected_is_explicit = { true, true, true };
+            expected.set_components(std::move(expected_components), std::move(expected_component_of_vertex), std::move(expected_is_explicit));
             expected.add_edge(2, 1);
             expected.add_edge(1, 0);
         }

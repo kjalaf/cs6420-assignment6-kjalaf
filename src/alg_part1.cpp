@@ -89,6 +89,7 @@ bool DepGraph::operator==(const DepGraph &other) const {
         *_adj == *other._adj &&
         _package_names == other._package_names &&
         _package_vertices == other._package_vertices &&
+        _is_explicit == other._is_explicit &&
         _is_explicit == other._is_explicit;
 }
 
@@ -229,6 +230,7 @@ struct TarjanAlgorithmState {
     std::vector<TarjanVertexData> data;
     std::vector<std::vector<int>> components;
     std::vector<int> component_of_vertex;
+    std::vector<bool> is_explicit;
     int i;
 
     TarjanAlgorithmState(const DepGraph &g) : g(g) {
@@ -272,6 +274,7 @@ void TarjanAlgorithmState::strong_connect(int v) {
         // start a new component
         int current_component = components.size();
         components.push_back(std::vector<int>());
+        is_explicit.push_back(false);
         while (!stack.empty() && data[stack.back()].number >= data[v].number) {
             // pop w
             int w = stack.back();
@@ -281,6 +284,11 @@ void TarjanAlgorithmState::strong_connect(int v) {
             // put it in the current component
             components.back().push_back(w);
             component_of_vertex[w] = current_component;
+
+            // mark explicit
+            if (g.is_vertex_explicit(w)) {
+                is_explicit.back() = true;
+            }
         }
     }
 }
@@ -298,7 +306,7 @@ DepsGraphComponents DepGraph::strongly_connected_components() const {
 
         assert(state.stack.empty());
 
-        result.set_components(std::move(state.components), std::move(state.component_of_vertex));
+        result.set_components(std::move(state.components), std::move(state.component_of_vertex), std::move(state.is_explicit));
     }
 
     // track which edges have been added to reduce redundancy
@@ -342,21 +350,19 @@ std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g) {
     }
     out << "]" << std::endl;
 
+    out << "is_explicit: [";
+    for (auto p : g._is_explicit) {
+        out << p << ",";
+    }
+    out << "]" << std::endl;
+
     return out;
 }
 
 void get_explicit_reverse_dependencies_inner(const DepsGraphComponents &components, const DepGraph &revdeps, std::vector<std::unordered_set<int>> &cache, std::vector<bool> &is_cached, int component) {
     if (is_cached[component]) return;
 
-    // TODO: store explicit packages in components data structure
-    bool is_explicit = false;
-    for (auto v : components.members(component)) {
-        if (revdeps.is_vertex_explicit(v)) {
-            is_explicit = true;
-            break;
-        }
-    }
-
+    bool is_explicit = components.is_explicit(component);
     if (is_explicit) {
         cache[component] = { component };
         is_cached[component] = true;

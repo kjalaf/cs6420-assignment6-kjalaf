@@ -61,10 +61,12 @@ private:
     std::vector<std::vector<int>> components;
     // map from an original vertex to its component
     std::vector<int> component_of_vertex;
+    std::vector<bool> _is_explicit;
 public:
-    void set_components(std::vector<std::vector<int>> &&components, std::vector<int> &&component_of_vertex) {
+    void set_components(std::vector<std::vector<int>> &&components, std::vector<int> &&component_of_vertex, std::vector<bool> is_explicit) {
         this->components = std::move(components);
         this->component_of_vertex = std::move(component_of_vertex);
+        this->_is_explicit = std::move(is_explicit);
         V(this->components.size());
     }
 
@@ -76,11 +78,16 @@ public:
         return component_of_vertex[v];
     }
 
+    bool is_explicit(int v) const {
+        return _is_explicit[v];
+    }
+
     bool operator==(const DepsGraphComponents &other) const {
         return _V == other._V &&
             _E == other._E &&
             *_adj == *other._adj &&
             components == other.components &&
+            _is_explicit == other._is_explicit &&
             component_of_vertex == other.component_of_vertex;
     }
 

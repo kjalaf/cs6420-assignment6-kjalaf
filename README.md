@@ -23,6 +23,8 @@ For example:
 $ ./prog1 ../resources/packages_example_codespace.txt gcc gpg libssl3
 ```
 
+Or you can run `./prog2` to get a CSV table with several benchmarks all at once.
+
 ## Deliverables
 
 - [main function](./src/part1.cpp)

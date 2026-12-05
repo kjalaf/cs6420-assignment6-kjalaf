@@ -25,7 +25,8 @@ int main(int argc, char *argv[]) {
         input_file >> deps;
     }
     DepGraph revdeps = deps.reverse();
-    std::cout << "time to parse input file and reverse the graph: " << stopwatch.elapsed_time() << std::endl;
+    double elapsed_revdeps = stopwatch.elapsed_time();
+    std::cout << "time to parse input file and reverse the graph: " << elapsed_revdeps << std::endl;
 
     // get the packages
     std::vector<std::string> packages;
@@ -36,7 +37,19 @@ int main(int argc, char *argv[]) {
     // get the explicitly installed reverse dependencies
     stopwatch.reset();
     auto explicit_revdeps = get_explicit_reverse_dependencies(revdeps, packages);
-    std::cout << "time to compute explicit reverse dependencies: " << stopwatch.elapsed_time() << std::endl;
+    double elapsed_explicit_revdeps = stopwatch.elapsed_time();
+    std::cout << "time to compute explicit reverse dependencies: " << elapsed_explicit_revdeps << std::endl;
+
+    // get the explicitly installed reverse dependencies with naive algorithm
+    stopwatch.reset();
+    auto explicit_revdeps_naive = get_explicit_reverse_dependencies_naive(revdeps, packages);
+    double elapsed_explicit_revdeps_naive = stopwatch.elapsed_time();
+    std::cout << "time to compute explicit reverse dependencies (naive): " << elapsed_explicit_revdeps_naive << std::endl;
+
+    if (explicit_revdeps != explicit_revdeps_naive) {
+        std::cerr << "IMPLEMENTATION ERROR: implementations do not have matching results" << std::endl;
+        exit(2);
+    }
 
     // print output
     for (int i = 0; i < packages.size(); ++i) {

@@ -4,9 +4,11 @@
 #include <cassert>
 #include <iostream>
 #include <map>
-#include <set>
+#include <numeric>
 #include <sstream>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 int DepGraph::add_package(std::string package_name, bool is_explicit) {
@@ -49,6 +51,38 @@ DepGraph DepGraph::reverse() {
     return r;
 }
 
+// TODO: this is ugly and inefficient; it doesn't necessarily matter though, since it's only used in tests
+DepGraph DepGraph::sorted() {
+    std::vector<std::string> package_names = _package_names;
+    std::unordered_map<std::string, int> new_vertices;
+
+    DepGraph result;
+    result.V(package_names.size());
+    std::sort(package_names.begin(), package_names.end());
+    for (int new_v = 0; new_v < package_names.size(); ++new_v) {
+        const std::string &package_name = package_names[new_v];
+        int old_v = get_package(package_name);
+        bool is_explicit = is_vertex_explicit(old_v);
+        result.add_package(package_name, is_explicit);
+        new_vertices[package_name] = new_v;
+    }
+
+    for (int new_v = 0; new_v < result.BaseGraph::V(); ++new_v) {
+        const std::string &package_name = result.get_package_name(new_v);
+        int old_v = get_package(package_name);
+
+        for (int old_w : adj(old_v)) {
+            const std::string &w_package_name = get_package_name(old_w);
+            int new_w = result.get_package(w_package_name);
+            result.add_edge(new_v, new_w);
+        }
+
+        result._adj[new_v].sort();
+    }
+
+    return result;
+}
+
 bool DepGraph::operator==(DepGraph &other) {
     return _V == other._V &&
         _E == other._E &&
@@ -60,8 +94,8 @@ bool DepGraph::operator==(DepGraph &other) {
 
 // parse a file into a `map` representing a dependency graph
 // adapted from alg_graphs.h to handle string vertex names
-std::map<std::string, std::pair<std::set<std::string>, bool>> read_graph_raw(std::istream &in) {
-    std::map<std::string, std::pair<std::set<std::string>, bool>> adj;
+std::unordered_map<std::string, std::pair<std::unordered_set<std::string>, bool>> read_graph_raw(std::istream &in) {
+    std::unordered_map<std::string, std::pair<std::unordered_set<std::string>, bool>> adj;
 
     std::string line;
     while (std::getline(in, line)) {
@@ -81,7 +115,7 @@ std::map<std::string, std::pair<std::set<std::string>, bool>> read_graph_raw(std
 
         // get the dependency list
         if (!adj.contains(package_name)) {
-            std::set<std::string> deps;
+            std::unordered_set<std::string> deps;
             adj[package_name] = std::make_pair(deps, is_explicit);
         }
         auto &deps = adj[package_name];
@@ -95,7 +129,7 @@ std::map<std::string, std::pair<std::set<std::string>, bool>> read_graph_raw(std
         while (ss >> dep) {
             deps.first.insert(dep);
             if (!adj.contains(dep)) {
-                std::set<std::string> xs;
+                std::unordered_set<std::string> xs;
                 adj[dep].first = xs;
             }
         }
@@ -137,15 +171,15 @@ std::ostream &operator<<(std::ostream &out, const DepGraph &g) {
 }
 
 std::istream &operator>>(std::istream &in, DepGraph &g) {
-    std::map<std::string, std::pair<std::set<std::string>, bool>> adj = read_graph_raw(in);
+    std::unordered_map<std::string, std::pair<std::unordered_set<std::string>, bool>> adj = read_graph_raw(in);
     g.V(adj.size());
     g._package_names.resize(adj.size(), "unknown");
     g._is_explicit.resize(adj.size(), false);
 
-    std::map<std::string, int> indices;
+    std::unordered_map<std::string, int> indices;
     for (auto kv : adj) {
         std::string package_name = kv.first;
-        std::set<std::string> &deps = kv.second.first;
+        std::unordered_set<std::string> &deps = kv.second.first;
         bool is_explicit = kv.second.second;
 
         int v;
@@ -264,19 +298,19 @@ DepsGraphComponents DepGraph::strongly_connected_components() {
 
         assert(state.stack.empty());
 
-        result.set_components(state.components, state.component_of_vertex);
+        result.set_components(std::move(state.components), std::move(state.component_of_vertex));
     }
 
     // track which edges have been added to reduce redundancy
-    std::vector<std::set<int>> edges(result.BaseGraph::V());
+    std::vector<int> last_seen(result.BaseGraph::V(), -1);
 
     for (int component = 0; component < result.BaseGraph::V(); ++component) {
         for (int v : result.members(component)) {
             for (int w : adj(v)) {
                 int component2 = result.component(w);
-                if (component != component2 && !edges[component].contains(component2)) {
+                if (component != component2 && last_seen[component2] != component) {
                     result.add_edge(component, component2);
-                    edges[component].insert(component2);
+                    last_seen[component2] = component;
                 }
             }
         }
@@ -293,7 +327,7 @@ std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g) {
     }
 
     out << "components: [";
-    for (auto members : g.components) {
+    for (const auto &members : g.components) {
         out << "[";
         for (auto v : members) {
             out << v << ",";
@@ -311,7 +345,7 @@ std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g) {
     return out;
 }
 
-void get_explicit_reverse_dependencies_inner(DepsGraphComponents &components, DepGraph &revdeps, std::vector<std::set<int>> &cache, std::vector<bool> &is_cached, int component) {
+void get_explicit_reverse_dependencies_inner(DepsGraphComponents &components, DepGraph &revdeps, std::vector<std::unordered_set<int>> &cache, std::vector<bool> &is_cached, int component) {
     if (is_cached[component]) return;
 
     // TODO: store explicit packages in components data structure
@@ -329,7 +363,7 @@ void get_explicit_reverse_dependencies_inner(DepsGraphComponents &components, De
         return;
     }
 
-    std::set<int> result;
+    std::unordered_set<int> result;
     for (int next_component : components.adj(component)) {
         if (!is_cached[next_component]) get_explicit_reverse_dependencies_inner(components, revdeps, cache, is_cached, next_component);
         // TODO: optimize merging
@@ -339,28 +373,29 @@ void get_explicit_reverse_dependencies_inner(DepsGraphComponents &components, De
         }
     }
 
-    cache[component] = result;
+    cache[component] = std::move(result);
     is_cached[component] = true;
 }
 
-std::vector<std::set<std::string>> get_explicit_reverse_dependencies(DepGraph &revdeps, const std::vector<std::string> packages) {
+std::vector<std::unordered_set<std::string>> get_explicit_reverse_dependencies(DepGraph &revdeps, const std::vector<std::string> packages) {
     DepsGraphComponents components = revdeps.strongly_connected_components();
 
-    std::vector<std::set<int>> cache(revdeps.BaseGraph::V());
+    std::vector<std::unordered_set<int>> cache(components.BaseGraph::V());
     std::vector<bool> is_cached(revdeps.BaseGraph::V(), false); 
-    std::vector<std::set<std::string>> result;
+    std::vector<std::unordered_set<std::string>> result;
+    result.reserve(packages.size());
     for (auto package = packages.begin(); package != packages.end(); package++) {
         int package_vertex = revdeps.get_package(*package);
         if (package_vertex < 0) {
             // if the package name is not in the dependency graph, just return "no dependencies"
-            result.push_back(std::set<std::string>());
+            result.push_back(std::unordered_set<std::string>());
             continue;
         }
 
         int package_component = components.component(package_vertex);
         get_explicit_reverse_dependencies_inner(components, revdeps, cache, is_cached, package_component);
 
-        std::set<std::string> explicit_revdeps;
+        std::unordered_set<std::string> explicit_revdeps;
         for (auto revdep_component : cache[package_component]) {
             for (auto revdep_vertex : components.members(revdep_component)) {
                 if (revdeps.is_vertex_explicit(revdep_vertex)) {
@@ -375,7 +410,7 @@ std::vector<std::set<std::string>> get_explicit_reverse_dependencies(DepGraph &r
     return result;
 }
 
-void get_explicit_reverse_dependencies_naive_one_package_inner(DepGraph &revdeps, std::vector<std::set<int>> &cache, std::vector<bool> &is_cached, int v) {
+void get_explicit_reverse_dependencies_naive_one_package_inner(DepGraph &revdeps, std::vector<std::unordered_set<int>> &cache, std::vector<bool> &is_cached, int v) {
     if (is_cached[v]) return;
 
     // here, is_cached doubles as a loop-prevent a la standard DFS
@@ -387,7 +422,7 @@ void get_explicit_reverse_dependencies_naive_one_package_inner(DepGraph &revdeps
         return;
     }
 
-    std::set<int> result;
+    std::unordered_set<int> result;
     for (int w : revdeps.adj(v)) {
         if (!is_cached[w]) get_explicit_reverse_dependencies_naive_one_package_inner(revdeps, cache, is_cached, w);
 
@@ -401,23 +436,23 @@ void get_explicit_reverse_dependencies_naive_one_package_inner(DepGraph &revdeps
     cache[v] = result;
 }
 
-std::set<std::string> get_explicit_reverse_dependencies_naive_one_package(DepGraph &revdeps, int v) {
-    std::vector<std::set<int>> cache(revdeps.BaseGraph::V());
+std::unordered_set<std::string> get_explicit_reverse_dependencies_naive_one_package(DepGraph &revdeps, int v) {
+    std::vector<std::unordered_set<int>> cache(revdeps.BaseGraph::V());
     std::vector<bool> is_cached(revdeps.BaseGraph::V());
 
     get_explicit_reverse_dependencies_naive_one_package_inner(revdeps, cache, is_cached, v);
 
-    std::set<std::string> result;
+    std::unordered_set<std::string> result;
     for (auto w : cache[v]) {
-        auto package_name = revdeps.get_package_name(w);
+        const auto& package_name = revdeps.get_package_name(w);
         result.insert(package_name);
     }
     return result;
 }
 
-std::vector<std::set<std::string>> get_explicit_reverse_dependencies_naive(DepGraph &revdeps, const std::vector<std::string> packages) {
-    std::vector<std::set<std::string>> result;
-    for (auto package_name : packages) {
+std::vector<std::unordered_set<std::string>> get_explicit_reverse_dependencies_naive(DepGraph &revdeps, const std::vector<std::string> packages) {
+    std::vector<std::unordered_set<std::string>> result;
+    for (const auto &package_name : packages) {
         int v = revdeps.get_package(package_name);
         result.push_back(get_explicit_reverse_dependencies_naive_one_package(revdeps, v));
     }

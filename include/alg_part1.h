@@ -5,6 +5,8 @@
 #include <map>
 #include <set>
 #include <string.h>
+#include <unordered_map>
+#include <unordered_set>
 #include <vector>
 #include "alg_graphs.h"
 
@@ -18,7 +20,7 @@ private:
     // map from vertex to package name
     std::vector<std::string> _package_names;
     // map from package name to vertex
-    std::map<std::string, int> _package_vertices;
+    std::unordered_map<std::string, int> _package_vertices;
     // is the package explicit or implicit?
     std::vector<bool> _is_explicit;
 public:
@@ -32,6 +34,9 @@ public:
     std::string &get_package_name(int);
     bool is_vertex_explicit(int);
     DepGraph reverse();
+
+    // sort the vertices according to the package names (for tests)
+    DepGraph sorted();
 
     DepsGraphComponents strongly_connected_components();
 
@@ -57,9 +62,9 @@ private:
     // map from an original vertex to its component
     std::vector<int> component_of_vertex;
 public:
-    void set_components(std::vector<std::vector<int>> components, std::vector<int> component_of_vertex) {
-        this->components = components;
-        this->component_of_vertex = component_of_vertex;
+    void set_components(std::vector<std::vector<int>> &&components, std::vector<int> &&component_of_vertex) {
+        this->components = std::move(components);
+        this->component_of_vertex = std::move(component_of_vertex);
         V(this->components.size());
     }
 
@@ -84,10 +89,10 @@ public:
 
 // given a dependency graph and a list of packages, find all of the "explicit reverse dependencies", i.e. "why are these packages installed?"
 // returns a vector where each entry is the list of explicit packages for the corresponding package in the input package list
-std::vector<std::set<std::string>> get_explicit_reverse_dependencies(DepGraph &revdeps, const std::vector<std::string> packages);
+std::vector<std::unordered_set<std::string>> get_explicit_reverse_dependencies(DepGraph &revdeps, const std::vector<std::string> packages);
 
 // given a dependency graph and a list of packages, find all of the "explicit reverse dependencies", i.e. "why are these packages installed?"
 // returns a vector where each entry is the list of explicit packages for the corresponding package in the input package list
-std::vector<std::set<std::string>> get_explicit_reverse_dependencies_naive(DepGraph &revdeps, const std::vector<std::string> packages);
+std::vector<std::unordered_set<std::string>> get_explicit_reverse_dependencies_naive(DepGraph &revdeps, const std::vector<std::string> packages);
 
 #endif // alg_part1_h_INCLUDED

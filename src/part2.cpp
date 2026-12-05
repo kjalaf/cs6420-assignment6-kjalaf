@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <sstream>
 #include <utility>
 #include "alg_graphs.h"
 #include "alg_part1.h"
@@ -93,42 +94,55 @@ void print_result(const BenchmarkResults &result) {
 int main() {
     std::cout << "name,parse_time,naive_time,optimized_time" << std::endl;
     {
-        std::string name = "codespace small number of packages";
+        std::string name = "codespace: small number of packages";
         std::string filename = "../resources/packages_example_codespace.txt";
         std::vector<std::string> packages = { "gcc", "gpg", "libssl3" };
         BenchmarkResults result = run_benchmark(name, filename, packages);
         print_result(result);
     }
     {
-        std::string name = "codespace all packages";
+        std::string name = "codespace: all packages";
         std::string filename = "../resources/packages_example_codespace.txt";
         BenchmarkResults result = run_benchmark_all_packages(name, filename);
         print_result(result);
     }
     {
-        std::string name = "pacman small number of packages";
+        std::string name = "pacman: small number of packages";
         std::string filename = "../resources/packages_example_pacman.txt";
         std::vector<std::string> packages = { "glibc", "libffi", "libx11" };
         BenchmarkResults result = run_benchmark(name, filename, packages);
         print_result(result);
     }
     {
-        std::string name = "pacman all packages";
+        std::string name = "pacman: all packages";
         std::string filename = "../resources/packages_example_pacman.txt";
         BenchmarkResults result = run_benchmark_all_packages(name, filename);
         print_result(result);
     }
     {
-        std::string name = "giant small number of packages";
+        std::string name = "giant: small number of packages";
         std::string filename = "../resources/packages_example_giant.txt";
         std::vector<std::string> packages = { "package_99_50", "package_90_10", "package_10_15" };
+        BenchmarkResults result = run_benchmark(name, filename, packages);
+        print_result(result);
+    }
+    {
+        std::string name = "giant: large number of packages";
+        std::string filename = "../resources/packages_example_giant.txt";
+        std::vector<std::string> packages;
+        for (int v = 0; v < 99; ++v) {
+            std::stringstream ss;
+            ss << "package_99_" << v;
+            packages.push_back(ss.str());
+        }
         BenchmarkResults result = run_benchmark(name, filename, packages);
         print_result(result);
     }
     // {
     //     std::string name = "giant all packages";
     //     std::string filename = "../resources/packages_example_giant.txt";
-    //     results.push_back(run_benchmark_all_packages(name, filename));
+    //     BenchmarkResults result = run_benchmark_all_packages(name, filename);
+    //     print_result(result);
     // }
 
     // for (const auto &result : results) {

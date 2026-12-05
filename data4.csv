@@ -1,0 +1,7 @@
+name,parse_time,naive_time,optimized_time
+codespace: small number of packages,5.9751e+06,285203,1.37208e+06
+codespace: all packages,1.69618e+06,9.93319e+06,1.8669e+06
+pacman: small number of packages,7.76687e+06,4.8882e+06,5.46026e+06
+pacman: all packages,7.36771e+06,1.44886e+08,1.37414e+07
+giant: small number of packages,8.61057e+08,1.22555e+08,3.87284e+08
+giant: large number of packages,8.21468e+08,2.399e+07,2.76904e+08

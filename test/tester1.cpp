@@ -68,6 +68,20 @@ TEST_CASE("Parsing", "[parsing]")
         CHECK(expected == actual);
     }
 
+    SECTION("example codespaces")
+    {
+        // this example is way too big to make the expected graph, so I just want to check that it parses
+        std::ifstream example_file("../resources/packages_example_codespace.txt");
+
+        DepGraph actual;
+        example_file >> actual;
+
+        // std::cerr << "graph data:" << std::endl;
+        // std::cerr << actual;
+
+        CHECK(actual.BaseGraph::V() == 501);
+    }
+
     SECTION("two-vertex loop")
     {
         std::string example = "a explicit : b\nb dep : a\n";

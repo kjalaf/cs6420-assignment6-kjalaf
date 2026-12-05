@@ -1,0 +1,333 @@
+adduser explicit : debconf debconf-2.0 passwd
+apt explicit : adduser gpgv gpgv1 gpgv2 libapt-pkg6.0 libc6 libgcc-s1 libgnutls30 libseccomp2 libstdc++6 libsystemd0 ubuntu-keyring
+apt-transport-https explicit : apt
+apt-utils explicit : apt libapt-pkg6.0 libc6 libdb5.3 libgcc-s1 libstdc++6
+base-files explicit : awk libc6 libcrypt1
+base-passwd explicit : libc6 libdebconfclient0
+bash explicit : base-files debianutils libc6 libtinfo6
+bash-completion explicit : 
+binfmt-support dep : libc6 libpipeline1 lsb-base
+binutils dep : binutils-common binutils-x86-64-linux-gnu libbinutils
+binutils-common:amd64 dep : 
+binutils-x86-64-linux-gnu dep : binutils-common libbinutils libc6 libctf-nobfd0 libctf0 libgcc-s1 zlib1g
+bsdextrautils dep : libc6 libsmartcols1 libtinfo6
+bsdutils explicit : libc6 libsystemd0
+build-essential explicit : dpkg-dev g++ gcc libc-dev libc6-dev make
+bzip2 explicit : libbz2-1.0 libc6
+ca-certificates explicit : debconf debconf-2.0 openssl
+clang explicit : clang-14
+clang-14 dep : binutils libc6 libc6-dev libclang-common-14-dev libclang-cpp14 libclang1-14 libgcc-11-dev libgcc-s1 libllvm14 libobjc-11-dev libstdc++-11-dev libstdc++6 llvm-14-linker-tools
+cmake explicit : cmake-data libarchive13 libc6 libcurl4 libexpat1 libgcc-s1 libjsoncpp25 librhash0 libstdc++6 libuv1 procps zlib1g
+cmake-data dep : dh-elpa-helper emacsen-common
+coreutils explicit : libacl1 libattr1 libc6 libgmp10 libselinux1
+cpp dep : cpp-11
+cpp-11 dep : gcc-11-base libc6 libgmp10 libisl23 libmpc3 libmpfr6 libzstd1 zlib1g
+cppcheck explicit : libc6 libgcc-s1 libpcre3 libstdc++6 libtinyxml2-9 libz3-4 python3 python3-pygments
+curl explicit : libc6 libcurl4 zlib1g
+dash explicit : debconf debconf-2.0 debianutils dpkg libc6
+debconf explicit : perl-base
+debianutils explicit : libc6
+dh-elpa-helper dep : 
+dialog explicit : debianutils libc6 libncursesw6 libtinfo6
+diffutils explicit : libc6
+dirmngr explicit : adduser gpgconf init-system-helpers libassuan0 libc6 libgcrypt20 libgnutls30 libgpg-error0 libksba8 libldap-2.5-0 libnpth0 lsb-base
+distro-info-data dep : 
+dpkg explicit : libbz2-1.0 libc6 liblzma5 libselinux1 libzstd1 tar zlib1g
+dpkg-dev dep : binutils bzip2 libdpkg-perl lto-disabled-list make patch perl tar xz-utils
+e2fsprogs explicit : libblkid1 libc6 libcom-err2 libext2fs2 libss2 libuuid1 logsave
+emacsen-common dep : 
+findutils explicit : libc6 libselinux1
+g++ dep : cpp g++-11 gcc gcc-11
+g++-11 dep : gcc-11 gcc-11-base libc6 libgmp10 libisl23 libmpc3 libmpfr6 libstdc++-11-dev libzstd1 zlib1g
+gcc dep : cpp gcc-11
+gcc-11 dep : binutils cpp-11 gcc-11-base libc6 libcc1-0 libgcc-11-dev libgcc-s1 libgmp10 libisl23 libmpc3 libmpfr6 libstdc++6 libzstd1 zlib1g
+gcc-11-base:amd64 dep : 
+gcc-12-base:amd64 dep : 
+gdb explicit : libbabeltrace1 libc6 libdebuginfod1 libexpat1 libgcc-s1 libgmp10 libipt2 liblzma5 libmpfr6 libncursesw6 libpython3.10 libreadline8 libsource-highlight4v5 libstdc++6 libtinfo6 libxxhash0 zlib1g
+gettext explicit : dpkg gettext-base install-info libc6 libgomp1 libunistring2 libxml2
+gettext-base dep : libc6
+git explicit : git-man libc6 libcurl3-gnutls liberror-perl libexpat1 libpcre2-8-0 perl zlib1g
+git-man dep : 
+gnupg explicit : dirmngr gnupg-l10n gnupg-utils gpg gpg-agent gpg-wks-client gpg-wks-server gpgsm gpgv
+gnupg-l10n dep : 
+gnupg-utils dep : libassuan0 libbz2-1.0 libc6 libgcrypt20 libgpg-error0 libksba8 libreadline8 zlib1g
+gnupg2 explicit : gnupg
+gpg dep : gpgconf libassuan0 libbz2-1.0 libc6 libgcrypt20 libgpg-error0 libreadline8 libsqlite3-0 zlib1g
+gpg-agent dep : gpgconf init-system-helpers libassuan0 libc6 libgcrypt20 libgpg-error0 libnpth0 pinentry pinentry-curses
+gpg-wks-client dep : dirmngr gpg gpg-agent libassuan0 libc6 libgcrypt20 libgpg-error0
+gpg-wks-server dep : gpg gpg-agent libc6 libgcrypt20 libgpg-error0
+gpgconf dep : libassuan0 libc6 libgcrypt20 libgpg-error0 libreadline8
+gpgsm dep : gpgconf libassuan0 libc6 libgcrypt20 libgpg-error0 libksba8 libreadline8
+gpgv explicit : libbz2-1.0 libc6 libgcrypt20 libgpg-error0 zlib1g
+grep explicit : dpkg install-info libc6 libpcre3
+groff-base dep : libc6 libgcc-s1 libstdc++6 libuchardet0
+gzip explicit : dpkg install-info libc6
+hostname explicit : libc6
+htop explicit : libc6 libncursesw6 libnl-3-200 libnl-genl-3-200 libtinfo6
+icu-devtools dep : libc6 libgcc-s1 libicu70 libstdc++6
+init-system-helpers explicit : perl-base
+iproute2 explicit : debconf debconf-2.0 libbpf0 libbsd0 libc6 libcap2 libcap2-bin libdb5.3 libelf1 libmnl0 libselinux1 libxtables12
+jc explicit : python3 python3-pygments python3-ruamel.yaml python3-xmltodict
+jq explicit : libc6 libjq1
+less explicit : libc6 libtinfo6
+lib32gcc-s1 dep : gcc-12-base libc6-i386
+lib32stdc++6 dep : gcc-12-base lib32gcc-s1 libc6-i386
+libacl1:amd64 dep : libc6
+libapt-pkg6.0:amd64 dep : libbz2-1.0 libc6 libgcc-s1 libgcrypt20 liblz4-1 liblzma5 libstdc++6 libsystemd0 libudev1 libxxhash0 libzstd1 zlib1g
+libarchive13:amd64 dep : libacl1 libbz2-1.0 libc6 liblz4-1 liblzma5 libnettle8 libxml2 libzstd1 zlib1g
+libasan6:amd64 dep : gcc-11-base libc6 libgcc-s1
+libassuan0:amd64 dep : libc6 libgpg-error0
+libatomic1:amd64 dep : gcc-12-base libc6
+libattr1:amd64 dep : libc6
+libaudit-common explicit : 
+libaudit1:amd64 dep : libaudit-common libc6 libcap-ng0
+libbabeltrace1:amd64 dep : libc6 libdw1 libelf1 libglib2.0-0 libuuid1
+libbinutils:amd64 dep : binutils-common libc6 zlib1g
+libblkid1:amd64 dep : libc6
+libboost-regex1.74.0:amd64 dep : libc6 libgcc-s1 libicu70 libstdc++6
+libbpf0:amd64 dep : libc6 libelf1 zlib1g
+libbrotli1:amd64 dep : libc6
+libbsd0:amd64 dep : libc6 libmd0
+libbz2-1.0:amd64 dep : libc6
+libc-bin explicit : libc6
+libc-dev-bin dep : libc6
+libc6-dbg:amd64 dep : libc6
+libc6-dev:amd64 dep : libc-dev-bin libc6 libcrypt-dev libnsl-dev libtirpc-dev linux-libc-dev rpcsvc-proto
+libc6-i386 dep : libc6
+libc6:amd64 dep : libcrypt1 libgcc-s1
+libcap-ng0:amd64 dep : libc6
+libcap2-bin dep : libc6 libcap2
+libcap2:amd64 dep : libc6
+libcbor0.8:amd64 dep : libc6
+libcc1-0:amd64 dep : gcc-12-base libc6 libgcc-s1 libstdc++6
+libclang-common-14-dev dep : lib32gcc-s1 lib32stdc++6 libc6 libc6-i386 libgcc-s1 libllvm14 libstdc++6
+libclang-cpp14 dep : libc6 libgcc-s1 libllvm14 libstdc++6
+libclang1-14 dep : libc6 libgcc-s1 libllvm14 libstdc++6
+libcom-err2:amd64 dep : libc6
+libcrypt-dev:amd64 dep : libcrypt1
+libcrypt1:amd64 dep : libc6
+libctf-nobfd0:amd64 dep : libc6 zlib1g
+libctf0:amd64 dep : libbinutils libc6 zlib1g
+libcurl3-gnutls:amd64 dep : libbrotli1 libc6 libgnutls30 libgssapi-krb5-2 libidn2-0 libldap-2.5-0 libnettle8 libnghttp2-14 libpsl5 librtmp1 libssh-4 libzstd1 zlib1g
+libcurl4-openssl-dev:amd64 dep : libcurl4
+libcurl4:amd64 dep : libbrotli1 libc6 libgssapi-krb5-2 libidn2-0 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1 libssh-4 libssl3 libzstd1 zlib1g
+libdb5.3:amd64 dep : libc6
+libdebconfclient0:amd64 dep : libc6
+libdebuginfod-common dep : debconf debconf-2.0 ucf
+libdebuginfod1:amd64 dep : libc6 libcurl3-gnutls libdebuginfod-common libdw1 libelf1
+libdpkg-perl dep : dpkg perl
+libdw1:amd64 dep : libbz2-1.0 libc6 libelf1 liblzma5 zlib1g
+libedit2:amd64 dep : libbsd0 libc6 libtinfo6
+libelf1:amd64 dep : libc6 zlib1g
+liberror-perl dep : perl
+libexpat1-dev:amd64 dep : libc-dev libc6-dev libexpat1
+libexpat1:amd64 dep : libc6
+libext2fs2:amd64 dep : libc6
+libffi-dev:amd64 dep : libffi8
+libffi8:amd64 dep : libc6
+libfido2-1:amd64 dep : libc6 libcbor0.8 libssl3 libudev1 zlib1g
+libgc1:amd64 dep : libc6 libstdc++6
+libgcc-11-dev:amd64 dep : gcc-11-base libasan6 libatomic1 libgcc-s1 libgomp1 libitm1 liblsan0 libquadmath0 libtsan0 libubsan1
+libgcc-s1:amd64 dep : gcc-12-base libc6
+libgcrypt20:amd64 dep : libc6 libgpg-error0
+libgdbm-compat4:amd64 dep : libc6 libgdbm6
+libgdbm6:amd64 dep : libc6
+libglib2.0-0:amd64 dep : libc6 libffi8 libmount1 libpcre3 libselinux1 zlib1g
+libglib2.0-data dep : 
+libgmp10:amd64 dep : libc6
+libgnutls30:amd64 dep : libc6 libgmp10 libhogweed6 libidn2-0 libnettle8 libp11-kit0 libtasn1-6 libunistring2
+libgomp1:amd64 dep : gcc-12-base libc6
+libgpg-error0:amd64 dep : libc6
+libgssapi-krb5-2:amd64 dep : libc6 libcom-err2 libk5crypto3 libkrb5-3 libkrb5support0
+libhogweed6:amd64 dep : libc6 libgmp10 libnettle8
+libicu-dev:amd64 dep : icu-devtools libc-dev libc6-dev libicu70
+libicu70:amd64 dep : libc6 libgcc-s1 libstdc++6
+libidn2-0:amd64 dep : libc6 libunistring2
+libipt2 dep : libc6
+libisl23:amd64 dep : libc6 libgmp10
+libitm1:amd64 dep : gcc-12-base libc6
+libjq1:amd64 dep : libc6 libonig5
+libjsoncpp25:amd64 dep : libc6 libgcc-s1 libstdc++6
+libk5crypto3:amd64 dep : libc6 libkrb5support0
+libkeyutils1:amd64 dep : libc6
+libkrb5-3:amd64 dep : libc6 libcom-err2 libk5crypto3 libkeyutils1 libkrb5support0 libssl3
+libkrb5support0:amd64 dep : libc6
+libksba8:amd64 dep : libc6 libgpg-error0
+libldap-2.5-0:amd64 dep : libc6 libgnutls30 libsasl2-2
+liblldb-14 dep : libc6 libclang-cpp14 libedit2 libgcc-s1 libllvm14 libncurses6 libpython3.10 libstdc++6 libtinfo6 libxml2 zlib1g
+libllvm14:amd64 dep : libc6 libedit2 libffi8 libgcc-s1 libstdc++6 libtinfo6 libxml2 zlib1g
+liblsan0:amd64 dep : gcc-12-base libc6 libgcc-s1
+liblttng-ust-common1:amd64 dep : libc6
+liblttng-ust-ctl5:amd64 dep : libc6 liblttng-ust-common1 libnuma1
+liblttng-ust1:amd64 dep : libc6 liblttng-ust-common1 liblttng-ust-ctl5 libnuma1
+liblz4-1:amd64 dep : libc6
+liblzma5:amd64 dep : libc6
+libmd0:amd64 dep : libc6
+libmnl0:amd64 dep : libc6
+libmount1:amd64 dep : libblkid1 libc6 libselinux1
+libmpc3:amd64 dep : libc6 libgmp10 libmpfr6
+libmpdec3:amd64 dep : libc6 libgcc-s1 libstdc++6
+libmpfr6:amd64 dep : libc6 libgmp10
+libncurses-dev:amd64 dep : libc-dev libc6-dev libncurses6 libncursesw6 libtinfo6 ncurses-bin
+libncurses6:amd64 dep : libc6 libtinfo6
+libncursesw6:amd64 dep : libc6 libtinfo6
+libnettle8:amd64 dep : libc6
+libnghttp2-14:amd64 dep : libc6
+libnl-3-200:amd64 dep : libc6
+libnl-genl-3-200:amd64 dep : libc6 libnl-3-200
+libnpth0:amd64 dep : libc6
+libnsl-dev:amd64 dep : libnsl2 libtirpc-dev
+libnsl2:amd64 dep : libc6 libtirpc3
+libnuma1:amd64 dep : libc6
+libobjc-11-dev:amd64 dep : gcc-11-base libgcc-11-dev libobjc4
+libobjc4:amd64 dep : gcc-12-base libc6 libgc1 libgcc-s1
+libonig5:amd64 dep : libc6
+libp11-kit0:amd64 dep : libc6 libffi8
+libpam-modules-bin explicit : libaudit1 libc6 libcrypt1 libpam0g libselinux1
+libpam-modules:amd64 dep : debconf debconf-2.0 libaudit1 libc6 libcrypt1 libdb5.3 libnsl2 libpam-modules-bin libpam0g libselinux1 libtirpc3
+libpam-runtime explicit : cdebconf debconf debconf-2.0 libpam-modules
+libpam0g:amd64 dep : debconf debconf-2.0 libaudit1 libc6
+libpcre2-16-0:amd64 dep : libc6
+libpcre2-32-0:amd64 dep : libc6
+libpcre2-8-0:amd64 dep : libc6
+libpcre2-dev:amd64 dep : libc-dev libpcre2-16-0 libpcre2-32-0 libpcre2-8-0 libpcre2-posix3
+libpcre2-posix3:amd64 dep : libc6 libpcre2-8-0
+libpcre3:amd64 dep : libc6
+libperl5.34:amd64 dep : libbz2-1.0 libc6 libcrypt1 libdb5.3 libgdbm-compat4 libgdbm6 perl-modules-5.34 zlib1g
+libpfm4:amd64 dep : libc6
+libpipeline1:amd64 dep : libc6
+libpopt0:amd64 dep : libc6
+libprocps8:amd64 dep : libc6 libsystemd0
+libpsl5:amd64 dep : libc6 libidn2-0 libunistring2
+libpython3-stdlib:amd64 dep : libpython3.10-stdlib
+libpython3.10-minimal:amd64 dep : libc6 libssl3
+libpython3.10-stdlib:amd64 dep : libbz2-1.0 libc6 libcrypt1 libdb5.3 libffi8 liblzma5 libmpdec3 libncursesw6 libnsl2 libpython3.10-minimal libreadline8 libsqlite3-0 libtinfo6 libtirpc3 libuuid1 media-types mime-support
+libpython3.10:amd64 dep : libc6 libexpat1 libpython3.10-stdlib zlib1g
+libquadmath0:amd64 dep : gcc-12-base libc6
+libreadline8:amd64 dep : libc6 libtinfo6 readline-common
+librhash0:amd64 dep : libc6
+librtmp1:amd64 dep : libc6 libgmp10 libgnutls30 libhogweed6 libnettle8 zlib1g
+libsasl2-2:amd64 dep : libc6 libsasl2-modules-db
+libsasl2-modules-db:amd64 dep : libc6 libdb5.3
+libseccomp2:amd64 dep : libc6
+libselinux1:amd64 dep : libc6 libpcre2-8-0
+libsemanage-common explicit : 
+libsemanage2:amd64 dep : libaudit1 libbz2-1.0 libc6 libselinux1 libsemanage-common libsepol2
+libsepol2:amd64 dep : libc6
+libsmartcols1:amd64 dep : libc6
+libsource-highlight-common dep : 
+libsource-highlight4v5 dep : libboost-regex1.74.0-icu70 libc6 libgcc-s1 libsource-highlight-common libstdc++6
+libsqlite3-0:amd64 dep : libc6
+libss2:amd64 dep : libc6 libcom-err2
+libssh-4:amd64 dep : libc6 libgssapi-krb5-2 libssl3 zlib1g
+libssl-dev:amd64 dep : libssl3
+libssl3:amd64 dep : debconf debconf-2.0 libc6
+libstdc++-11-dev:amd64 dep : gcc-11-base libc6-dev libgcc-11-dev libstdc++6
+libstdc++6:amd64 dep : gcc-12-base libc6 libgcc-s1
+libsystemd0:amd64 dep : libc6 libcap2 libgcrypt20 liblz4-1 liblzma5 libzstd1
+libtasn1-6:amd64 dep : libc6
+libtinfo-dev:amd64 dep : libncurses-dev libtinfo6
+libtinfo6:amd64 dep : libc6
+libtinyxml2-9:amd64 dep : libc6 libgcc-s1 libstdc++6
+libtirpc-common explicit : 
+libtirpc-dev:amd64 dep : libtirpc3
+libtirpc3:amd64 dep : libc6 libgssapi-krb5-2 libtirpc-common
+libtsan0:amd64 dep : gcc-11-base libc6 libgcc-s1
+libubsan1:amd64 dep : gcc-12-base libc6 libgcc-s1 libstdc++6
+libuchardet0:amd64 dep : libc6 libgcc-s1 libstdc++6
+libudev1:amd64 dep : libc6
+libunistring2:amd64 dep : libc6
+libunwind8:amd64 dep : libc6 liblzma5
+libuuid1:amd64 dep : libc6
+libuv1:amd64 dep : libc6
+libxml2-dev:amd64 dep : libicu-dev libxml2
+libxml2:amd64 dep : libc6 libicu70 liblzma5 zlib1g
+libxtables12:amd64 dep : libc6
+libxxhash0:amd64 dep : libc6
+libyaml-0-2:amd64 dep : libc6
+libz3-4:amd64 dep : libc6 libgcc-s1 libstdc++6
+libz3-dev:amd64 dep : libz3-4
+libzstd1:amd64 dep : libc6
+linux-libc-dev:amd64 dep : 
+lldb-14 dep : libc6 libclang-cpp14 libedit2 libgcc-s1 liblldb-14 libllvm14 libncurses6 libstdc++6 libtinfo6 libxml2 llvm-14-dev python3-lldb-14 zlib1g
+lldb:amd64 dep : lldb-14
+llvm explicit : llvm-14 llvm-runtime
+llvm-14 dep : libc6 libgcc-s1 libllvm14 libpfm4 libstdc++6 libtinfo6 llvm-14-linker-tools llvm-14-runtime zlib1g
+llvm-14-dev dep : libc6 libclang-cpp14 libffi-dev libgcc-s1 libllvm14 libstdc++6 libtinfo-dev libxml2-dev libz3-dev llvm-14 llvm-14-tools
+llvm-14-linker-tools dep : libc6 libgcc-s1 libllvm14 libstdc++6
+llvm-14-runtime dep : libc6 libgcc-s1 libllvm14 libstdc++6 libtinfo6 zlib1g
+llvm-14-tools dep : libc6 libgcc-s1 libllvm14 libstdc++6 libtinfo6 python3 python3-pygments python3-yaml zlib1g
+llvm-runtime:amd64 dep : llvm-14-runtime
+locales explicit : debconf debconf-2.0 libc-bin
+login explicit : libaudit1 libc6 libcrypt1 libpam-modules libpam-runtime libpam0g
+logsave explicit : libc6
+lsb-base explicit : 
+lsb-release explicit : distro-info-data python3
+lsof explicit : libc6 libselinux1 libtirpc3
+lto-disabled-list dep : 
+make dep : libc6
+man-db explicit : bsdextrautils bsdmainutils debconf debconf-2.0 groff-base libc6 libgdbm6 libpipeline1 libseccomp2 zlib1g
+manpages explicit : 
+manpages-dev explicit : manpages
+mawk explicit : libc6
+media-types dep : 
+mount explicit : libblkid1 libc6 libmount1 libselinux1 libsmartcols1
+nano explicit : libc6 libncursesw6 libtinfo6
+ncdu explicit : libc6 libncursesw6 libtinfo6
+ncurses-base explicit : 
+ncurses-bin explicit : libc6 libtinfo6
+net-tools explicit : libc6 libselinux1
+netbase explicit : 
+ninja-build explicit : libc6 libstdc++6
+openssh-client explicit : adduser dpkg libc6 libedit2 libfido2-1 libgssapi-krb5-2 libselinux1 libssl3 passwd zlib1g
+openssl dep : libc6 libssl3
+passwd explicit : libaudit1 libc6 libcrypt1 libpam-modules libpam0g libselinux1 libsemanage2
+patch dep : libc6
+perl dep : dpkg libperl5.34 perl-base perl-modules-5.34
+perl-base explicit : dpkg libc6 libcrypt1
+perl-modules-5.34 dep : dpkg perl-base
+pinentry-curses dep : libassuan0 libc6 libgpg-error0 libncursesw6 libtinfo6
+pkg-config explicit : libc6 libdpkg-perl libglib2.0-0
+procps explicit : init-system-helpers libc6 libncurses6 libncursesw6 libprocps8 libtinfo6 lsb-base
+psmisc explicit : libc6 libtinfo6
+python3 dep : libpython3-stdlib python3-minimal python3.10
+python3-lldb-14 dep : liblldb-14 python3-six
+python3-minimal dep : dpkg python3.10-minimal
+python3-pkg-resources dep : python3
+python3-pygments dep : python3 python3-pkg-resources
+python3-ruamel.yaml dep : python3 python3-ruamel.yaml.clib
+python3-ruamel.yaml.clib:amd64 dep : libc6 python3
+python3-six dep : python3
+python3-xmltodict dep : python3
+python3-yaml dep : libc6 libyaml-0-2 python3
+python3.10 dep : libpython3.10-stdlib media-types mime-support python3.10-minimal
+python3.10-minimal dep : libc6 libexpat1 libpython3.10-minimal zlib1g
+readline-common dep : dpkg install-info
+rpcsvc-proto dep : libc6
+rsync explicit : init-system-helpers libacl1 libc6 liblz4-1 libpopt0 libssl3 libxxhash0 libzstd1 lsb-base zlib1g
+sed explicit : libacl1 libc6 libselinux1
+sensible-utils explicit : 
+shared-mime-info dep : libc6 libglib2.0-0 libxml2
+strace explicit : libc6 libunwind8
+sudo explicit : libaudit1 libc6 libpam-modules libpam0g libselinux1 lsb-base zlib1g
+sysvinit-utils explicit : libc6 lsb-base
+tar explicit : libacl1 libc6 libselinux1
+tree explicit : libc6
+tzdata explicit : debconf debconf-2.0
+ubuntu-keyring explicit : 
+ucf dep : coreutils debconf sensible-utils
+unzip explicit : libbz2-1.0 libc6
+usrmerge explicit : perl-base
+util-linux explicit : libaudit1 libblkid1 libc6 libcap-ng0 libcrypt1 libmount1 libpam0g libselinux1 libsmartcols1 libsystemd0 libtinfo6 libudev1 libuuid1 zlib1g
+valgrind explicit : libc6 libc6-dbg libc6-i386
+vim-common dep : xxd
+vim-tiny explicit : libacl1 libc6 libselinux1 libtinfo6 vim-common
+wget explicit : libc6 libidn2-0 libpcre2-8-0 libpsl5 libssl3 libuuid1 zlib1g
+xdg-user-dirs dep : libc6
+xxd dep : libc6
+xz-utils explicit : libc6 liblzma5
+zip explicit : libbz2-1.0 libc6
+zlib1g-dev:amd64 dep : libc-dev libc6-dev zlib1g
+zlib1g:amd64 dep : libc6
+zsh explicit : libc6 libcap2 libtinfo6 zsh-common
+zsh-common dep : 

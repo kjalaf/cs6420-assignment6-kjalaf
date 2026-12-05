@@ -1,0 +1,4 @@
+package1 explicit : dep1 dep2
+package2 explicit :
+package3 explicit : dep3 dep1
+dep3 dep : dep4

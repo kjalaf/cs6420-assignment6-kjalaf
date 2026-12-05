@@ -3,6 +3,7 @@
 
 #include <istream>
 #include <map>
+#include <set>
 #include <string.h>
 #include <vector>
 #include "alg_graphs.h"
@@ -25,6 +26,11 @@ public:
     // return the vertex index
     int add_package(std::string, bool);
 
+    // get the vertex corresponding to the package name, or a negative value if not found
+    int get_package(const std::string &);
+
+    std::string &get_package_name(int);
+    bool is_vertex_explicit(int);
     DepGraph reverse();
 
     DepsGraphComponents strongly_connected_components();
@@ -75,5 +81,9 @@ public:
 
     friend std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g);
 };
+
+// given a dependency graph and a list of packages, find all of the "explicit reverse dependencies", i.e. "why are these packages installed?"
+// returns a vector where each entry is the list of explicit packages for the corresponding package in the input package list
+std::vector<std::set<std::string>> get_explicit_reverse_dependencies(DepGraph &revdeps, const std::vector<std::string> packages);
 
 #endif // alg_part1_h_INCLUDED

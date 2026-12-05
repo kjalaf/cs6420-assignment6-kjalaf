@@ -1,19 +1,49 @@
 #include "alg_part1.h"
+#include <algorithm>
 #include <iostream>
+#include <set>
 #include <sstream>
 #define CATCH_CONFIG_MAIN // Tells Catch2 to provide a main() function
 #include <catch2/catch_all.hpp>
 #include <fstream>
 #include <string>
 
+bool scc_is_partition(DepsGraphComponents &components, int num_vertices) {
+    std::set<int> vertices;
+    for (int component = 0; component < components.BaseGraph::V(); ++component) {
+        for (int v : components.members(component)) {
+            if (vertices.contains(v)) {
+                return false;
+            }
+            vertices.insert(v);
+        }
+    }
+    return vertices.size() == num_vertices;
+}
+
+bool scc_is_bidirectional(DepsGraphComponents components, int num_vertices) {
+    for (int component = 0; component < components.BaseGraph::V(); ++component) {
+        for (int v : components.members(component)) {
+            int v_component = components.component(v);
+            if (v_component != component) return false;
+        }
+    }
+
+    for (int v = 0; v < num_vertices; ++v) {
+        int component = components.component(v);
+        auto members = components.members(component);
+        if (std::find(members.begin(), members.end(), v) == members.end()) return false;
+    }
+
+    return true;
+}
+
 TEST_CASE("Parsing", "[parsing]")
 {
     SECTION("example1")
     {
-        std::cerr << "starting test..." << std::endl;
-        std::string example = "package1 explicit : dep1 dep2\npackage2 explicit :\npackage3 explicit : dep3 dep1\ndep3 dep : dep4\n";
+        std::ifstream example_file("../resources/packages_example1.txt");
 
-        std::cerr << "  building `expected` graph" << std::endl;
         DepGraph expected;
         {
             DepGraph &g = expected;
@@ -32,12 +62,9 @@ TEST_CASE("Parsing", "[parsing]")
             g.add_edge(dep3, dep4);
         }
 
-        std::cerr << "  parsing `actual` graph" << std::endl;
-        std::istringstream ss(example);
         DepGraph actual;
-        ss >> actual;
+        example_file >> actual;
 
-        std::cerr << "  checking equality" << std::endl;
         CHECK(expected == actual);
     }
 
@@ -122,8 +149,52 @@ TEST_CASE("Parsing", "[parsing]")
     }
 }
 
+TEST_CASE("Reverse", "[reverse]")
+{
+    SECTION("example1")
+    {
+        std::ifstream example_file("../resources/packages_example1.txt");
+
+        DepGraph expected;
+        {
+            DepGraph &g = expected;
+            g.V(7);
+            int dep1 = g.add_package("dep1", false);
+            int dep2 = g.add_package("dep2", false);
+            int dep3 = g.add_package("dep3", false);
+            int dep4 = g.add_package("dep4", false);
+            int package1 = g.add_package("package1", true);
+            int package2 = g.add_package("package2", true);
+            int package3 = g.add_package("package3", true);
+            g.add_edge(dep1, package1);
+            g.add_edge(dep2, package1);
+            g.add_edge(dep1, package3);
+            g.add_edge(dep3, package3);
+            g.add_edge(dep4, dep3);
+        }
+
+        DepGraph deps;
+        example_file >> deps;
+        DepGraph actual = deps.reverse();
+
+        CHECK(expected == actual);
+    }
+}
+
 TEST_CASE("Strongly connected components", "[scc]")
 {
+    SECTION("example1")
+    {
+        std::ifstream example_file("../resources/packages_example1.txt");
+        DepGraph g;
+        example_file >> g;
+
+        DepsGraphComponents actual = g.strongly_connected_components();
+
+        CHECK(scc_is_partition(actual, g.BaseGraph::V()));
+        CHECK(scc_is_bidirectional(actual, g.BaseGraph::V()));
+    }
+
     SECTION("two-vertex loop")
     {
         DepGraph g;
@@ -149,6 +220,8 @@ TEST_CASE("Strongly connected components", "[scc]")
         }
 
         CHECK(expected == actual);
+        CHECK(scc_is_partition(actual, g.BaseGraph::V()));
+        CHECK(scc_is_bidirectional(actual, g.BaseGraph::V()));
     }
 
     SECTION("vertex pointing to two-vertex loop")
@@ -181,6 +254,42 @@ TEST_CASE("Strongly connected components", "[scc]")
         }
 
         CHECK(expected == actual);
+        CHECK(scc_is_partition(actual, g.BaseGraph::V()));
+        CHECK(scc_is_bidirectional(actual, g.BaseGraph::V()));
+    }
+
+    SECTION("two-vertex loop pointing to vertex")
+    {
+        DepGraph g;
+        {
+            g.V(3);
+            int a = g.add_package("a", false);
+            int b = g.add_package("b", false);
+            int c = g.add_package("c", false);
+            g.add_edge(b, a);
+            g.add_edge(b, c);
+            g.add_edge(c, b);
+        }
+        DepsGraphComponents actual = g.strongly_connected_components();
+
+        DepsGraphComponents expected;
+        {
+            std::vector<std::vector<int>> expected_components = {
+                { 0 },
+                { 2, 1 },
+            };
+            std::vector<int> expected_component_of_vertex = {
+                0,
+                1,
+                1,
+            };
+            expected.set_components(expected_components, expected_component_of_vertex);
+            expected.add_edge(1, 0);
+        }
+
+        CHECK(expected == actual);
+        CHECK(scc_is_partition(actual, g.BaseGraph::V()));
+        CHECK(scc_is_bidirectional(actual, g.BaseGraph::V()));
     }
 
     SECTION("three isolated vertices")
@@ -210,6 +319,8 @@ TEST_CASE("Strongly connected components", "[scc]")
         }
 
         CHECK(expected == actual);
+        CHECK(scc_is_partition(actual, g.BaseGraph::V()));
+        CHECK(scc_is_bidirectional(actual, g.BaseGraph::V()));
     }
 
     SECTION("three-vertex chain")
@@ -241,6 +352,88 @@ TEST_CASE("Strongly connected components", "[scc]")
             expected.add_edge(2, 1);
             expected.add_edge(1, 0);
         }
+
+        CHECK(expected == actual);
+        CHECK(scc_is_partition(actual, g.BaseGraph::V()));
+        CHECK(scc_is_bidirectional(actual, g.BaseGraph::V()));
+    }
+}
+
+TEST_CASE("Explicit reverse dependencies", "[revdeps]")
+{
+    SECTION("example1 all deps")
+    {
+        std::ifstream example_file("../resources/packages_example1.txt");
+        DepGraph deps;
+        example_file >> deps;
+
+        std::vector<std::string> packages = { "dep1", "dep2", "dep3" };
+
+        DepGraph revdeps = deps.reverse();
+
+
+        std::vector<std::set<std::string>> expected;
+        {
+            expected.push_back({ "package1", "package3" });
+            expected.push_back({ "package1" });
+            expected.push_back({ "package3" });
+        }
+
+        std::vector<std::set<std::string>> actual = get_explicit_reverse_dependencies(revdeps, packages);
+
+        CHECK(expected == actual);
+    }
+
+    SECTION("two-vertex loop")
+    {
+        DepGraph g;
+        {
+            g.V(2);
+            int a = g.add_package("a", true);
+            int b = g.add_package("b", false);
+            g.add_edge(a, b);
+            g.add_edge(b, a);
+        }
+
+        DepGraph revdeps = g.reverse();
+        std::vector<std::string> packages = { "a", "b" };
+
+        std::vector<std::set<std::string>> expected;
+        {
+            expected.push_back({ "a" });
+            expected.push_back({ "a" });
+        }
+
+        auto actual = get_explicit_reverse_dependencies(revdeps, packages);
+
+        CHECK(expected == actual);
+    }
+
+    SECTION("vertex pointing to two-vertex loop")
+    {
+        DepGraph g;
+        {
+            g.V(3);
+            int a = g.add_package("a", true);
+            int b = g.add_package("b", false);
+            int c = g.add_package("c", false);
+            g.add_edge(a, b);
+            g.add_edge(b, c);
+            g.add_edge(c, b);
+        }
+
+        DepGraph revdeps = g.reverse();
+        std::vector<std::string> packages = { "a", "b", "c" };
+
+
+        std::vector<std::set<std::string>> expected;
+        {
+            expected.push_back({ "a" });
+            expected.push_back({ "a" });
+            expected.push_back({ "a" });
+        }
+
+        auto actual = get_explicit_reverse_dependencies(revdeps, packages);
 
         CHECK(expected == actual);
     }

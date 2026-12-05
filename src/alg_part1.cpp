@@ -1,6 +1,7 @@
 #include "alg_part1.h"
 #include "alg_graphs.h"
 #include <algorithm>
+#include <cassert>
 #include <iostream>
 #include <map>
 #include <set>
@@ -16,6 +17,21 @@ int DepGraph::add_package(std::string package_name, bool is_explicit) {
     return v;
 }
 
+int DepGraph::get_package(const std::string &package_name) {
+    if (_package_vertices.contains(package_name)) {
+        return _package_vertices[package_name];
+    }
+    return -1;
+}
+
+bool DepGraph::is_vertex_explicit(int v) {
+    return _is_explicit[v];
+}
+
+std::string &DepGraph::get_package_name(int v) {
+    return _package_names[v];
+}
+
 // adapted from alg_graphs.h to handle package names and stuff
 DepGraph DepGraph::reverse() {
     DepGraph r;
@@ -27,6 +43,7 @@ DepGraph DepGraph::reverse() {
     }
 
     r._package_names = _package_names;
+    r._package_vertices = _package_vertices;
     r._is_explicit = _is_explicit;
 
     return r;
@@ -204,11 +221,11 @@ void TarjanAlgorithmState::strong_connect(int v) {
             // w has not been assigned to a component yet
 
             strong_connect(w);
-            data[v].lowlink = std::min(data[v].lowlink, data[w].number);
+            data[v].lowlink = std::min(data[v].lowlink, data[w].lowlink);
         } else if (data[w].number < data[v].number) {
             // w was assigned to a previously constructed component
 
-            if (data[v].in_stack) {
+            if (data[w].in_stack) {
                 // w is in the stack, i.e. still being processed
                 data[v].lowlink = std::min(data[v].lowlink, data[w].number);
             }
@@ -244,6 +261,24 @@ DepsGraphComponents DepGraph::strongly_connected_components() {
                 state.strong_connect(v);
             }
         }
+
+        // TODO: is this correct?
+        while (!state.stack.empty()) {
+            // new component
+            int current_component = state.components.size();
+            state.components.push_back(std::vector<int>());
+
+            // pop w
+            int w = state.stack.back();
+            state.stack.pop_back();
+            state.data[w].in_stack = false;
+
+            // put it in the current component
+            state.components.back().push_back(w);
+            state.component_of_vertex[w] = current_component;
+        }
+
+        assert(state.stack.empty());
 
         result.set_components(state.components, state.component_of_vertex);
     }
@@ -290,4 +325,68 @@ std::ostream &operator<<(std::ostream &out, const DepsGraphComponents &g) {
     out << "]" << std::endl;
 
     return out;
+}
+
+void get_explicit_reverse_dependencies_inner(DepsGraphComponents &components, DepGraph &revdeps, std::vector<std::set<int>> &cache, std::vector<bool> &is_cached, int component) {
+    if (is_cached[component]) return;
+
+    // TODO: store explicit packages in components data structure
+    bool is_explicit = false;
+    for (auto v : components.members(component)) {
+        if (revdeps.is_vertex_explicit(v)) {
+            is_explicit = true;
+            break;
+        }
+    }
+
+    if (is_explicit) {
+        cache[component] = { component };
+        is_cached[component] = true;
+        return;
+    }
+
+    std::set<int> result;
+    for (int next_component : components.adj(component)) {
+        if (!is_cached[next_component]) get_explicit_reverse_dependencies_inner(components, revdeps, cache, is_cached, next_component);
+        // TODO: optimize merging
+        // result.merge(cache[next_component]);
+        for (auto x : cache[next_component]) {
+            result.insert(x);
+        }
+    }
+
+    cache[component] = result;
+    is_cached[component] = true;
+}
+
+std::vector<std::set<std::string>> get_explicit_reverse_dependencies(DepGraph &revdeps, const std::vector<std::string> packages) {
+    DepsGraphComponents components = revdeps.strongly_connected_components();
+
+    std::vector<std::set<int>> cache(revdeps.BaseGraph::V());
+    std::vector<bool> is_cached(revdeps.BaseGraph::V(), false); 
+    std::vector<std::set<std::string>> result;
+    for (auto package = packages.begin(); package != packages.end(); package++) {
+        int package_vertex = revdeps.get_package(*package);
+        if (package_vertex < 0) {
+            // if the package name is not in the dependency graph, just return "no dependencies"
+            result.push_back(std::set<std::string>());
+            continue;
+        }
+
+        int package_component = components.component(package_vertex);
+        get_explicit_reverse_dependencies_inner(components, revdeps, cache, is_cached, package_component);
+
+        std::set<std::string> explicit_revdeps;
+        for (auto revdep_component : cache[package_component]) {
+            for (auto revdep_vertex : components.members(revdep_component)) {
+                if (revdeps.is_vertex_explicit(revdep_vertex)) {
+                    std::string &revdep_name = revdeps.get_package_name(revdep_vertex);
+                    explicit_revdeps.insert(revdep_name);
+                }
+            }
+        }
+        result.push_back(explicit_revdeps);
+    }
+
+    return result;
 }

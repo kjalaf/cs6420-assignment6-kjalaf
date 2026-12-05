@@ -1,1 +1,1 @@
-Discolose here if and how AI was used in this assignment.
+I used AI to pinpoint some bugs in my implement of Tarjan's algorithm.

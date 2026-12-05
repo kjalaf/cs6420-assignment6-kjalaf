@@ -374,3 +374,52 @@ std::vector<std::set<std::string>> get_explicit_reverse_dependencies(DepGraph &r
 
     return result;
 }
+
+void get_explicit_reverse_dependencies_naive_one_package_inner(DepGraph &revdeps, std::vector<std::set<int>> &cache, std::vector<bool> &is_cached, int v) {
+    if (is_cached[v]) return;
+
+    // here, is_cached doubles as a loop-prevent a la standard DFS
+    is_cached[v] = true;
+
+    if (revdeps.is_vertex_explicit(v)) {
+        cache[v] = { v };
+        is_cached[v] = true;
+        return;
+    }
+
+    std::set<int> result;
+    for (int w : revdeps.adj(v)) {
+        if (!is_cached[w]) get_explicit_reverse_dependencies_naive_one_package_inner(revdeps, cache, is_cached, w);
+
+        // TODO: optimize merging
+        // result.merge(cache[next_component]);
+        for (auto x : cache[w]) {
+            result.insert(x);
+        }
+    }
+
+    cache[v] = result;
+}
+
+std::set<std::string> get_explicit_reverse_dependencies_naive_one_package(DepGraph &revdeps, int v) {
+    std::vector<std::set<int>> cache(revdeps.BaseGraph::V());
+    std::vector<bool> is_cached(revdeps.BaseGraph::V());
+
+    get_explicit_reverse_dependencies_naive_one_package_inner(revdeps, cache, is_cached, v);
+
+    std::set<std::string> result;
+    for (auto w : cache[v]) {
+        auto package_name = revdeps.get_package_name(w);
+        result.insert(package_name);
+    }
+    return result;
+}
+
+std::vector<std::set<std::string>> get_explicit_reverse_dependencies_naive(DepGraph &revdeps, const std::vector<std::string> packages) {
+    std::vector<std::set<std::string>> result;
+    for (auto package_name : packages) {
+        int v = revdeps.get_package(package_name);
+        result.push_back(get_explicit_reverse_dependencies_naive_one_package(revdeps, v));
+    }
+    return result;
+}

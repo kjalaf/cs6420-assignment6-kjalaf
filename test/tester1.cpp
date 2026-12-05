@@ -466,3 +466,118 @@ TEST_CASE("Explicit reverse dependencies", "[revdeps]")
         CHECK(expected == actual);
     }
 }
+
+TEST_CASE("Explicit reverse dependencies comparisons", "[revdeps]")
+{
+    SECTION("example1 all deps")
+    {
+        std::ifstream example_file("../resources/packages_example1.txt");
+        DepGraph deps;
+        example_file >> deps;
+
+        std::vector<std::string> packages = { "dep1", "dep2", "dep3" };
+
+        DepGraph revdeps = deps.reverse();
+
+        std::vector<std::set<std::string>> optimized_result = get_explicit_reverse_dependencies(revdeps, packages);
+        std::vector<std::set<std::string>> naive_result = get_explicit_reverse_dependencies_naive(revdeps, packages);
+
+        CHECK(optimized_result == naive_result);
+    }
+
+    SECTION("example codespaces small amount of deps")
+    {
+        std::ifstream example_file("../resources/packages_example_codespace.txt");
+        DepGraph deps;
+        example_file >> deps;
+
+        std::vector<std::string> packages = { "gcc", "gpg", "libssl3" };
+
+        DepGraph revdeps = deps.reverse();
+
+        std::vector<std::set<std::string>> optimized_result = get_explicit_reverse_dependencies(revdeps, packages);
+        std::vector<std::set<std::string>> naive_result = get_explicit_reverse_dependencies_naive(revdeps, packages);
+
+        CHECK(optimized_result == naive_result);
+    }
+
+    SECTION("example codespaces all packages")
+    {
+        std::ifstream example_file("../resources/packages_example_codespace.txt");
+        DepGraph deps;
+        example_file >> deps;
+
+        std::vector<std::string> packages;
+        for (int v = 0; v < deps.BaseGraph::V(); ++v) {
+            packages.push_back(deps.get_package_name(v));
+        }
+
+        DepGraph revdeps = deps.reverse();
+
+        std::vector<std::set<std::string>> optimized_result = get_explicit_reverse_dependencies(revdeps, packages);
+        std::vector<std::set<std::string>> naive_result = get_explicit_reverse_dependencies_naive(revdeps, packages);
+
+        CHECK(optimized_result == naive_result);
+    }
+
+    SECTION("example pacman all packages")
+    {
+        std::ifstream example_file("../resources/packages_example_pacman.txt");
+        DepGraph deps;
+        example_file >> deps;
+
+        std::vector<std::string> packages;
+        for (int v = 0; v < deps.BaseGraph::V(); ++v) {
+            packages.push_back(deps.get_package_name(v));
+        }
+
+        DepGraph revdeps = deps.reverse();
+
+        std::vector<std::set<std::string>> optimized_result = get_explicit_reverse_dependencies(revdeps, packages);
+        std::vector<std::set<std::string>> naive_result = get_explicit_reverse_dependencies_naive(revdeps, packages);
+
+        CHECK(optimized_result == naive_result);
+    }
+
+    SECTION("two-vertex loop")
+    {
+        DepGraph g;
+        {
+            g.V(2);
+            int a = g.add_package("a", true);
+            int b = g.add_package("b", false);
+            g.add_edge(a, b);
+            g.add_edge(b, a);
+        }
+
+        DepGraph revdeps = g.reverse();
+        std::vector<std::string> packages = { "a", "b" };
+
+        std::vector<std::set<std::string>> optimized_result = get_explicit_reverse_dependencies(revdeps, packages);
+        std::vector<std::set<std::string>> naive_result = get_explicit_reverse_dependencies_naive(revdeps, packages);
+
+        CHECK(optimized_result == naive_result);
+    }
+
+    SECTION("vertex pointing to two-vertex loop")
+    {
+        DepGraph g;
+        {
+            g.V(3);
+            int a = g.add_package("a", true);
+            int b = g.add_package("b", false);
+            int c = g.add_package("c", false);
+            g.add_edge(a, b);
+            g.add_edge(b, c);
+            g.add_edge(c, b);
+        }
+
+        DepGraph revdeps = g.reverse();
+        std::vector<std::string> packages = { "a", "b", "c" };
+
+        std::vector<std::set<std::string>> optimized_result = get_explicit_reverse_dependencies(revdeps, packages);
+        std::vector<std::set<std::string>> naive_result = get_explicit_reverse_dependencies_naive(revdeps, packages);
+
+        CHECK(optimized_result == naive_result);
+    }
+}

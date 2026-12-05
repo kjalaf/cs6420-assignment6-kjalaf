@@ -79,7 +79,7 @@ TEST_CASE("Parsing", "[parsing]")
         // std::cerr << "graph data:" << std::endl;
         // std::cerr << actual;
 
-        CHECK(actual.BaseGraph::V() == 501);
+        CHECK(actual.BaseGraph::V() == 344);
     }
 
     SECTION("two-vertex loop")

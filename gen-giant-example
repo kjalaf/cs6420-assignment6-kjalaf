@@ -1,0 +1,9 @@
+#!/usr/bin/env python
+
+for layer in range(100):
+    for i in range(100):
+        if layer == 0:
+            print(f"package_{layer}_{i} explicit :")
+        else:
+            deps = " ".join(f"package_{layer-1}_{j}" for j in range(100))
+            print(f"package_{layer}_{i} dep : {deps}")

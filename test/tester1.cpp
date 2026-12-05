@@ -545,6 +545,25 @@ TEST_CASE("Explicit reverse dependencies comparisons", "[revdeps]")
         CHECK(optimized_result == naive_result);
     }
 
+    SECTION("example giant bottom layer")
+    {
+        std::ifstream example_file("../resources/packages_example_giant.txt");
+        DepGraph deps;
+        example_file >> deps;
+
+        std::vector<std::string> packages;
+        for (int v = deps.BaseGraph::V() - 100; v < deps.BaseGraph::V(); ++v) {
+            packages.push_back(deps.get_package_name(v));
+        }
+
+        DepGraph revdeps = deps.reverse();
+
+        std::vector<std::unordered_set<std::string>> optimized_result = get_explicit_reverse_dependencies(revdeps, packages);
+        std::vector<std::unordered_set<std::string>> naive_result = get_explicit_reverse_dependencies_naive(revdeps, packages);
+
+        CHECK(optimized_result == naive_result);
+    }
+
     SECTION("two-vertex loop")
     {
         DepGraph g;

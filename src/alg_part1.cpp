@@ -262,22 +262,6 @@ DepsGraphComponents DepGraph::strongly_connected_components() {
             }
         }
 
-        // TODO: is this correct?
-        while (!state.stack.empty()) {
-            // new component
-            int current_component = state.components.size();
-            state.components.push_back(std::vector<int>());
-
-            // pop w
-            int w = state.stack.back();
-            state.stack.pop_back();
-            state.data[w].in_stack = false;
-
-            // put it in the current component
-            state.components.back().push_back(w);
-            state.component_of_vertex[w] = current_component;
-        }
-
         assert(state.stack.empty());
 
         result.set_components(state.components, state.component_of_vertex);

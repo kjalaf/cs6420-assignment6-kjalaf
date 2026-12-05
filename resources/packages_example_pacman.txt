@@ -1,0 +1,1045 @@
+a52dec dep : glibc
+abseil-cpp dep : glibc gtest libgcc libstdc++
+acl dep : glibc
+ada dep : glibc libgcc libstdc++
+adobe-source-sans-fonts explicit : 
+adw-gtk-theme explicit : 
+adwaita-cursors dep : 
+adwaita-fonts dep : 
+adwaita-icon-theme dep : adwaita-icon-theme-legacy hicolor-icon-theme adwaita-cursors
+adwaita-icon-theme-legacy dep : hicolor-icon-theme
+aj-snapshot explicit : jack mxml
+alembic dep : glibc libgcc libstdc++ imath hdf5
+alsa-card-profiles dep : 
+alsa-lib dep : alsa-topology-conf alsa-ucm-conf glibc
+alsa-topology-conf dep : 
+alsa-ucm-conf dep : 
+alsa-utils explicit : bash glibc libgcc pciutils psmisc alsa-lib libasound.so=2-64 libatopology.so=2-64 fftw libfftw3f.so=3-64 ncurses libformw.so=6-64 libmenuw.so=6-64 libncursesw.so=6-64 libpanelw.so=6-64 libsamplerate libsamplerate.so=0-64
+aml dep : glibc
+android-tools dep : abseil-cpp brotli fmt glibc libgcc libstdc++ libusb lz4 pcre2 protobuf zlib zstd
+android-udev dep : udev libmtp
+aom dep : glibc libgcc libstdc++
+apparmor explicit : audit bash glibc libgcc pam python python-legacy-cgi
+apr dep : glibc util-linux-libs
+apr-util dep : apr expat glibc libxcrypt
+arch-install-scripts dep : awk bash coreutils grep pacman util-linux
+archlinux-keyring dep : pacman
+archlinux-wallpaper explicit : 
+ardour explicit : cairo glibc hicolor-icon-theme libgcc libstdc++ libsigc++ libx11 libxext sh taglib alsa-lib libasound.so=2-64 aubio libaubio.so=5-64 cairomm libcairomm-1.0.so=1-64 curl libcurl.so=4-64 dbus libdbus-1.so=3-64 fftw libfftw3f.so=3-64 libfftw3f_threads.so=3-64 fluidsynth libfluidsynth.so=3-64 fontconfig libfontconfig.so=1-64 glib2 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 glibmm libglibmm-2.4.so=1-64 jack libjack.so=0-64 libarchive libarchive.so=13-64 libjpeg-turbo libjpeg.so=8-64 liblo liblo.so=7-64 liblrdf liblrdf.so=2-64 libltc libltc.so=11-64 libpng libpng16.so=16-64 libpulse libpulse.so=0-64 libsamplerate libsamplerate.so=0-64 libsndfile libsndfile.so=1-64 libusb libusb-1.0.so=0-64 libwebsockets libwebsockets.so=21-64 libxml2 libxml2.so=16-64 lilv liblilv-0.so=0-64 pango libpango-1.0.so=0-64 libpangocairo-1.0.so=0-64 libpangoft2-1.0.so=0-64 pangomm libpangomm-1.4.so=1-64 readline libreadline.so=8-64 rubberband librubberband.so=3-64 serd libserd-0.so=0-64 vamp-plugin-sdk libvamp-hostsdk.so=3-64 libvamp-sdk.so=2-64
+argon2 dep : glibc
+aspell dep : glibc libstdc++ ncurses libncursesw.so=6-64
+aspell-en explicit : aspell
+aspnet-runtime-10.0 dep : dotnet-runtime-10.0
+at-spi2-core dep : bash dbus glib2 glibc gsettings-desktop-schemas libgcc libx11 libxi libxtst systemd-libs xorg-xprop
+atkmm dep : atk glib2 glibc glibmm libgcc libsigc++ libstdc++ libglibmm-2.4.so=1-64 libsigc-2.0.so=0-64
+attr dep : glibc
+aubio dep : ffmpeg libavcodec.so=63-64 libavformat.so=63-64 libavutil.so=61-64 libswresample.so=7-64 fftw glibc jack libjack.so=0-64 libsamplerate libsamplerate.so=0-64 libsndfile libsndfile.so=1-64
+audit dep : bash glibc krb5 libkrb5.so=3-64 libgssapi_krb5.so=2-64 libcap-ng libcap-ng.so=0-64
+autoconf dep : awk m4 diffutils perl sh
+automake dep : perl bash
+avahi dep : bash dbus expat gdbm glib2 glibc libcap libdaemon systemd-libs libdbus-1.so=3-64
+aws-c-auth dep : aws-c-cal aws-c-common aws-c-http aws-c-io aws-c-sdkutils glibc
+aws-c-cal dep : aws-c-common glibc openssl
+aws-c-common dep : glibc
+aws-c-compression dep : aws-c-common glibc
+aws-c-event-stream dep : aws-c-common aws-c-io aws-checksums glibc
+aws-c-http dep : aws-c-cal aws-c-common aws-c-compression aws-c-io glibc
+aws-c-io dep : aws-c-cal aws-c-common glibc s2n-tls
+aws-c-mqtt dep : aws-c-common aws-c-http aws-c-io glibc
+aws-c-s3 dep : aws-c-auth aws-c-cal aws-c-common aws-c-http aws-c-io aws-checksums glibc
+aws-c-sdkutils dep : aws-c-common glibc
+aws-checksums dep : aws-c-common glibc
+aws-crt-cpp dep : aws-c-auth aws-c-cal aws-c-common aws-c-event-stream aws-c-http aws-c-io aws-c-mqtt aws-c-s3 aws-c-sdkutils aws-checksums glibc libgcc libstdc++
+baobab explicit : cairo dconf glib2 glibc graphene gsettings-desktop-schemas gtk4 hicolor-icon-theme libadwaita librsvg pango
+base explicit : filesystem gcc-libs glibc bash coreutils file findutils gawk grep procps-ng sed tar gettext pciutils psmisc shadow util-linux bzip2 gzip xz licenses pacman archlinux-keyring systemd systemd-sysvcompat iputils iproute2
+base-devel explicit : archlinux-keyring autoconf automake binutils bison debugedit fakeroot file findutils flex gawk gcc gettext grep groff gzip libtool m4 make pacman patch pkgconf sed sudo texinfo which
+bash dep : readline libreadline.so=8-64 glibc ncurses
+bash-completion explicit : bash
+batsignal explicit : glibc libnotify
+binutils dep : glibc jansson libelf libgcc libstdc++ zlib zstd
+bison dep : gettext glibc m4 sh
+blas dep : gcc-libs glibc
+blender explicit : alembic bash boost-libs ceres-solver draco embree expat ffmpeg fftw fmt freetype2 glew glibc gmp hicolor-icon-theme hiprt imath intel-oneapi-compiler-dpcpp-cpp-runtime-libs intel-oneapi-compiler-shared-runtime-libs jack jemalloc level-zero-loader libepoxy libgcc libharu libjpeg-turbo libpng libsndfile libspnav libstdc++ libtiff libwebp libx11 libxfixes libxi libxkbcommon libxml2 libxrender libxxf86vm llvm-libs manifold materialx onetbb openal opencolorio openexr openimagedenoise openimageio openjpeg2 openpgl openshadinglanguage opensubdiv openvdb openxr potrace pugixml pystring python python-cattrs python-numpy python-requests sdl2 shared-mime-info usd xdg-utils yaml-cpp zlib zstd
+blosc dep : glibc lz4 snappy zlib zstd
+blueman explicit : bluez bluez-libs gtk3 libnm python-cairo python-gobject
+bluez dep : systemd-libs dbus glib2 alsa-lib glibc
+bluez-libs dep : glibc
+bluez-obex explicit : glib2 libical dbus readline systemd-libs glibc
+boost-libs dep : bzip2 glibc icu libgcc libstdc++ xz zlib zstd
+borg explicit : acl lz4 openssl xz zstd python python-packaging python-msgpack xxhash
+breezy dep : glibc libgcc python python-catalogus python-configobj python-dulwich python-fastbencode python-merge3 python-patiencediff python-vcsgraph python-yaml
+brightnessctl explicit : systemd-libs
+brotli dep : glibc
+bubblewrap dep : glibc libcap libgcc
+bzip2 dep : glibc sh
+c-ares dep : glibc
+ca-certificates dep : ca-certificates-mozilla
+ca-certificates-mozilla dep : ca-certificates-utils>=20181109-3
+ca-certificates-utils dep : bash coreutils findutils p11-kit
+cairo dep : bash fontconfig freetype2 glib2 glibc libpng libx11 libxcb libxext libxrender lzo pixman zlib
+cairomm dep : cairo glibc libgcc libsigc++ libstdc++ libsigc-2.0.so=0-64
+calf explicit : expat fluidsynth glibc hicolor-icon-theme libgcc libstdc++
+carla-git-debug dep : 
+cblas dep : blas glibc
+cef dep : alsa-lib at-spi2-core dbus libdrm libffi libpulse libxcomposite libxdamage libxkbcommon libxrandr mesa nss pango systemd-libs fontconfig brotli libjpeg-turbo openh264 simdutf highway dav1d flac libdrm libxml2 zstd libwebp minizip opus double-conversion libxslt harfbuzz freetype2
+ceres-solver dep : google-glog suitesparse lapack libstdc++ glibc libgcc
+chromaprint dep : glibc libgcc libstdc++ libavcodec.so=63-64 libavformat.so=63-64 libavutil.so=61-64 libswresample.so=7-64
+cjson dep : glibc
+clang dep : clang-libs=23.1.5-1 llvm-libs llvm gcc compiler-rt libgcc libxml2
+clang-libs dep : llvm-libs
+clap explicit : 
+clucene dep : libstdc++ libgcc zlib glibc
+compiler-rt dep : glibc libgcc libstdc++
+containerd dep : runc
+coreutils dep : acl attr glibc gmp libcap openssl
+cpio dep : glibc
+cryptsetup dep : device-mapper libdevmapper.so=1.02-64 glibc openssl libcrypto.so=4-64 popt util-linux-libs libblkid.so=1-64 libuuid.so=1-64 json-c libjson-c.so=5-64
+curl explicit : ca-certificates brotli libbrotlidec.so=1-64 krb5 libgssapi_krb5.so=2-64 libidn2 libidn2.so=0-64 libnghttp2 libnghttp2.so=14-64 libnghttp3 libnghttp3.so=9-64 libngtcp2 libngtcp2.so=16-64 libpsl libpsl.so=5-64 libssh2 libssh2.so=1-64 openssl libcrypto.so=4-64 libssl.so=4-64 zlib libz.so=1-64 zstd libzstd.so=1-64
+dav1d dep : glibc
+db5.3 dep : libgcc libstdc++ sh
+dbus dep : audit expat glibc libcap-ng systemd-libs libaudit.so=1-64 libcap-ng.so=0-64 libexpat.so=1-64 libsystemd.so=0-64
+dbus-broker dep : audit expat glibc libcap-ng libgcc systemd-libs libaudit.so=1-64 libcap-ng.so=0-64 libexpat.so=1-64 libsystemd.so=0-64
+dbus-broker-units dep : dbus dbus-broker
+dbus-glib dep : dbus expat glib2 glibc
+dbus-units dep : dbus-broker-units
+dconf dep : bash glib2 glibc libgcc
+debugedit dep : glibc libelf xxhash cpio elfutils gdb
+default-cursors dep : 
+desktop-file-utils dep : glib2 glibc libgcc libglib-2.0.so=0-64
+device-mapper dep : bash glibc libgcc libgcc_s.so=1-64 systemd-libs libudev.so
+devtools explicit : arch-install-scripts awk bash binutils coreutils curl diffutils expac fakeroot findutils glow grep gum jq openssh parallel reuse rsync sed util-linux sudo breezy git mercurial subversion
+diffutils dep : glibc bash
+dmidecode explicit : glibc
+docker explicit : glibc iproute2 device-mapper sqlite systemd-libs libseccomp libtool nftables runc containerd
+docker-buildx dep : glibc
+dos2unix dep : glibc
+dosfstools dep : glibc
+dotnet-host dep : glibc libgcc libstdc++
+dotnet-runtime-10.0 dep : dotnet-host glibc libgcc libstdc++ icu krb5 libunwind zlib openssl-3
+double-conversion dep : gcc-libs glibc
+downgrade explicit : pacman-contrib fzf
+draco dep : glibc libgcc libstdc++
+duktape dep : glibc
+e2fsprogs dep : sh util-linux-libs
+editline dep : glibc
+efibootmgr explicit : glibc popt efivar libefiboot.so=1-64 libefivar.so=1-64
+efivar dep : glibc
+elfutils dep : glibc json-c libjson-c.so=5-64 libarchive libarchive.so=13-64 libelf=0.197 libgcc libstdc++ sh
+embree dep : glibc libgcc libstdc++ intel-tbb
+enchant dep : glib2 glibc libgcc libstdc++
+evtest explicit : glibc
+exo dep : libxfce4ui hicolor-icon-theme
+expac dep : pacman
+expat dep : glibc
+faad2 dep : glibc
+fakeroot dep : glibc filesystem sed util-linux sh
+fcft dep : fontconfig freetype2 harfbuzz libutf8proc pixman
+ffmpeg dep : alsa-lib aom bzip2 cairo dav1d fontconfig freetype2 fribidi glib2 glibc gmp gnutls gsm harfbuzz jack lame lcms2 libass libavc1394 libbluray libbs2b libdrm libdvdnav libdvdread libgcc libgl libiec61883 libjxl libmodplug libopenmpt libplacebo libpulse libraw1394 librsvg libsoxr libssh libtheora libva libvdpau libvorbis libvpx libwebp libx11 libxcb libxext libxml2 libxv ocl-icd onevpl opencore-amr openjpeg2 opus rav1e rubberband sdl2 snappy sndio speex srt svt-av1 v4l-utils vapoursynth vid.stab vmaf vulkan-icd-loader x264 x265 xvidcore xz zeromq zimg zlib libass.so=9-64 libbs2b.so=0-64 libdav1d.so=7-64 libfreetype.so=6-64 libharfbuzz.so=0-64 libopenmpt.so=0-64 librav1e.so=0.8-64 librsvg-2.so=2-64 librubberband.so=3-64 libva.so=2-64 libva-drm.so=2-64 libva-x11.so=2-64 libvidstab.so=1.2-64 libvorbisenc.so=2-64 libvorbis.so=0-64 libvpx.so=12-64 libx264.so=165-64 libxvidcore.so=4-64 libzimg.so=2-64 libzmq.so=5-64
+fftw dep : bash glibc libgcc libgomp libquadmath
+file dep : glibc bzip2 libbz2.so=1.0-64 libseccomp libseccomp.so=2-64 xz liblzma.so=5-64 zlib libz.so=1-64 zstd libzstd.so=1-64
+filesystem dep : iana-etc
+findutils dep : glibc
+firefox explicit : alsa-lib at-spi2-core bash cairo dbus ffmpeg fontconfig freetype2 gdk-pixbuf2 glib2 glibc gtk3 hicolor-icon-theme libgcc libpulse libstdc++ libx11 libxcb libxcomposite libxdamage libxext libxfixes libxrandr libxss libxt mime-types nspr nss pango ttf-font
+firejail explicit : apparmor
+flac dep : glibc gcc-libs libogg
+flex dep : glibc m4 sh
+fluidsynth dep : glibc libgcc libgomp libstdc++ sdl3 alsa-lib libasound.so=2-64 dbus libdbus-1.so=3-64 jack libjack.so=0-64 libpipewire libpipewire-0.3.so=0-64 libpulse libpulse-simple.so=0-64 libsndfile libsndfile.so=1-64 portaudio libportaudio.so=2-64 readline libreadline.so=8-64 systemd-libs libsystemd.so=0-64
+fmt dep : glibc libgcc libstdc++
+foliate explicit : gjs gtk4 libadwaita webkitgtk-6.0
+fontconfig dep : bash expat freetype2 glibc libexpat.so=1-64 libfreetype.so=6-64
+foot explicit : fcft fontconfig libfcft.so=4-64 libutf8proc libxkbcommon ncurses pixman wayland
+framework-system explicit : glibc libgcc libgcc_s.so=1-64 libusb libusb-1.0.so=0-64 systemd-libs libudev.so=1-64
+freeglut dep : glibc glu libgl libx11 libxi libxrandr libxxf86vm
+freetype2 dep : brotli bzip2 glibc libpng zlib
+fribidi dep : glibc
+fuse-common dep : 
+fuse-overlayfs explicit : fuse3 glibc libgcc
+fuse2 explicit : glibc fuse-common
+fuse3 dep : fuse-common glibc liburing liburing.so=2-64 numactl libnuma.so=1-64
+fwupd explicit : bash curl fwupd-efi glib2 glibc gnutls hicolor-icon-theme libdrm libgcc libusb libmbim libmm-glib libmnl libqmi libxmlb passim polkit shared-mime-info sqlite systemd-libs tpm2-tss udisks2 xz zlib curl libcurl.so=4-64 libmm-glib libmm-glib.so=0-64 passim libpassim.so=1-64 libqmi libqmi-glib.so=5-64
+fwupd-efi dep : 
+fzf dep : bash glibc
+gawk dep : sh glibc mpfr
+gc dep : gcc-libs
+gcc dep : libasan=16.2.1+r23+gd564253eb6c8-1 libgcc=16.2.1+r23+gd564253eb6c8-1 libhwasan=16.2.1+r23+gd564253eb6c8-1 liblsan=16.2.1+r23+gd564253eb6c8-1 libstdc++=16.2.1+r23+gd564253eb6c8-1 libtsan=16.2.1+r23+gd564253eb6c8-1 libubsan=16.2.1+r23+gd564253eb6c8-1 binutils>=2.28 glibc>=2.27 gmp libisl.so=23-64 libmpc mpfr zlib zstd
+gcc-libs dep : glibc>=2.27 libasan libatomic libgcc libgfortran libgomp libhwasan liblsan libobjc libquadmath libstdc++ libtsan libubsan
+gcr dep : cairo dconf gdk-pixbuf2 glib2 glibc gtk3 hicolor-icon-theme libgcrypt libp11-kit libsecret openssh pango
+gcr-4 dep : glib2 glibc gnutls libp11-kit libsecret openssh systemd-libs
+gdb explicit : bash boost-libs expat libgcc libstdc++ gdb-common=18.1 glibc gmp guile libelf liblzma.so=5-64 libmpfr.so=6-64 libncursesw.so=6-64 libreadline.so=8-64 libxxhash.so=0-64 libzstd.so=1-64 mpfr ncurses python readline source-highlight xxhash xz zstd
+gdb-common dep : python guile
+gdbm dep : glibc sh readline libreadline.so=8-64
+gdk-pixbuf2 dep : glib2 glibc glycin shared-mime-info
+gettext dep : acl attr curl glibc json-c libgcc libgomp libstdc++ gnulib-l10n libunistring libxml2 ncurses sh
+gflags dep : glibc libgcc libstdc++
+giflib dep : glibc
+git explicit : curl expat perl perl-error perl-mailtools openssl pcre2 grep shadow zlib-ng
+gitea explicit : git zstd
+gitolite explicit : git perl openssh
+gjs dep : cairo dconf glib2 glibc gobject-introspection-runtime js140 libffi libgcc libstdc++ libsysprof-capture libx11 readline libreadline.so=8-64
+glew dep : glibc libegl libgl glu libx11
+glfw dep : libgl libxkbcommon
+glib-networking dep : glib2 glibc gnutls gsettings-system-schemas libproxy
+glib2 dep : bash glibc libffi libsysprof-capture pcre2 util-linux-libs zlib libffi.so=8-64 libmount.so=1-64
+glibc dep : linux-api-headers>=4.10 tzdata filesystem
+glibmm dep : glib2 glibc libgcc libsigc++ libstdc++ perl libsigc-2.0.so=0-64
+glow dep : glibc
+glslang dep : glibc libstdc++ spirv-tools
+glu dep : libgl glibc libstdc++ libgcc
+glycin dep : bubblewrap cairo fontconfig glib2 glibc lcms2 libgcc libjxl librsvg libseccomp
+gmp dep : libgcc libstdc++ glibc
+gnome-keyring explicit : dconf gcr gcr-4 glib2 glibc libcap-ng libgcc libgcrypt pam systemd-libs
+gnulib-l10n dep : 
+gnupg dep : glibc gnutls libgcrypt libgpg-error libksba libldap libusb pinentry sh sqlite tpm2-tss zlib bzip2 libbz2.so=1.0-64 libassuan libassuan.so=9-64 npth libnpth.so=0-64 readline libreadline.so=8-64
+gnutls dep : glibc gmp libtasn1 zlib nettle leancrypto libstdc++ libgcc libp11-kit libidn2 zstd libidn2.so=0-64 libunistring brotli
+gobject-introspection-runtime dep : libgirepository=1.86.0-2
+godot explicit : brotli ca-certificates embree freetype2 graphite libglvnd libspeechd libsquish libtheora libvorbis libwebp libwslay libxcursor libxi libxinerama libxrandr miniupnpc openxr pcre2
+google-glog dep : gflags glibc libgcc libstdc++
+gperftools dep : glibc libgcc libstdc++ libunwind
+gpgme dep : glibc libassuan libassuan.so=9-64 libgpg-error gnupg>=2
+gpgmepp dep : glibc gpgme libgcc libgpg-error libstdc++
+gpm dep : bash procps-ng
+gpsd dep : dbus glibc python libgcc libstdc++ libusb bluez-libs pps-tools
+graphene dep : glib2 glibc
+graphite dep : glibc libstdc++ libgcc
+grep dep : glibc pcre2
+grim dep : cairo libjpeg-turbo wayland
+groff dep : glibc libgcc libstdc++ perl
+gsettings-desktop-schemas dep : gsettings-system-schemas=51.0-1 adwaita-fonts dconf
+gsettings-system-schemas dep : dconf
+gsm dep : glibc
+gssdp dep : glib2 glibc libgcc libsoup3 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64 libsoup-3.0.so=0-64
+gst-plugins-bad-libs dep : gst-plugins-base-libs=1.28.9-3 gstreamer=1.28.9-3 glib2 glibc libdrm libgcc libglvnd libgudev libnice libstdc++ libusb libva libx11 libxcb libxkbcommon libxkbcommon-x11 mesa orc vulkan-icd-loader wayland vmaf zlib
+gst-plugins-base-libs dep : gstreamer=1.28.9-3 glib2 glibc graphene iso-codes libdrm libglvnd libgudev libjpeg-turbo libpng libx11 libxcb libxext libxi libxv mesa orc wayland zlib
+gstreamer dep : glib2 glibc libcap libelf libgcc libunwind
+gtest dep : glibc libgcc libstdc++
+gtk-layer-shell dep : gtk3 wayland
+gtk-update-icon-cache dep : bash gdk-pixbuf2 glib2 glibc hicolor-icon-theme librsvg
+gtk3 dep : adwaita-fonts adwaita-icon-theme at-spi2-core cairo dconf desktop-file-utils fontconfig fribidi gdk-pixbuf2 glib2 glibc harfbuzz iso-codes libcloudproviders libcolord libcups libegl libepoxy libgl librsvg libx11 libxcomposite libxcursor libxdamage libxext libxfixes libxi libxinerama libxkbcommon libxrandr libxrender pango shared-mime-info tinysparql wayland zlib gtk-update-icon-cache
+gtk4 dep : adwaita-fonts adwaita-icon-theme at-spi2-core bash cairo dconf desktop-file-utils fontconfig fribidi gdk-pixbuf2 glib2 glibc graphene gst-plugins-bad-libs gst-plugins-base-libs gstreamer gtk-update-icon-cache harfbuzz iso-codes libcloudproviders libcolord libcups libegl libepoxy libgcc libgl libjpeg-turbo libpng librsvg libtiff libx11 libxcursor libxdamage libxext libxfixes libxi libxinerama libxkbcommon libxrandr libxrender pango shared-mime-info tinysparql vulkan-icd-loader wayland xdg-desktop-portal-gtk
+gtkmm3 dep : atkmm cairomm gdk-pixbuf2 glib2 glibc glibmm gtk3 libgcc libsigc++ libstdc++ pangomm libatkmm-1.6.so=1-64 libcairomm-1.0.so=1-64 libglibmm-2.4.so=1-64 libpangomm-1.4.so=1-64 libsigc-2.0.so=0-64
+guile dep : gmp ncurses libunistring gc libffi libxcrypt
+guitarix explicit : atkmm bluez-libs cairo cairomm libgcc libstdc++ glibc glibmm gtkmm3 libsigc++ libx11 pangomm ttf-roboto avahi libavahi-common.so=3-64 libavahi-gobject.so=0-64 boost-libs libboost_iostreams.so=1.92.0-64 curl libcurl.so=4-64 fftw libfftw3f.so=3-64 gdk-pixbuf2 libgdk_pixbuf-2.0.so=0-64 glib2 libgio-2.0.so=0-64 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 gtk3 libgdk-3.so=0-64 jack libjack.so=0-64 liblo liblo.so=7-64 liblrdf liblrdf.so=2-64 lilv liblilv-0.so=0-64 pango libpangocairo-1.0.so=0-64 libpango-1.0.so=0-64 libsndfile libsndfile.so=1-64 zita-convolver libzita-convolver.so=4-64 zita-resampler libzita-resampler.so=1-64
+gum dep : glibc
+gupnp dep : glib2 glibc gssdp libgcc libxml2 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64 libgmodule-2.0.so=0-64 libgssdp-1.6.so=0-64 libsoup-3.0.so=0-64
+gupnp-igd dep : glibc gupnp libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64 libgssdp-1.6.so=0-64 libgupnp-1.6.so=0-64
+gvfs dep : dconf fuse3 gcr-4 glib2 glibc gsettings-desktop-schemas libarchive libbluray libcdio libcdio-paranoia libgcc libgcrypt libgudev libsecret libsoup3 polkit procps-ng systemd systemd-libs udisks2
+gzip dep : glibc sh coreutils sed
+harfbuzz dep : freetype2 libfreetype.so=6-64 glib2 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 glibc graphite libgraphite2.so=3-64 libpng libpng16.so=16-64 zlib libz.so=1-64
+harfbuzz-icu dep : glibc harfbuzz libharfbuzz.so=0-64 icu libicuuc.so=78-64
+hdf5 dep : bash glibc libaec libgcc libgfortran libstdc++ zlib
+helvum explicit : cairo glib2 glibc graphene gtk4 hicolor-icon-theme libadwaita libgcc libpipewire pipewire
+hexer explicit : ncurses
+hicolor-icon-theme dep : 
+hidapi dep : systemd-libs
+highway dep : glibc gtest libgcc libstdc++
+hiprt dep : rocm-core glibc libgcc libstdc++
+htop explicit : libcap libcap.so=2-64 libnl ncurses libncursesw.so=6-64
+httpbin explicit : python python-flask python-decorator python-brotlicffi python-werkzeug python-greenlet
+hunspell dep : readline ncurses glibc libstdc++ libgcc sh
+hwdata dep : 
+hwloc dep : glibc libpciaccess ncurses systemd-libs
+hyphen dep : glibc perl
+hypridle explicit : libgcc libstdc++ glibc hyprlang libhyprlang.so=2-64 sdbus-cpp libsdbus-c++.so=2-64 wayland libwayland-client.so=0-64 wayland-protocols
+hyprlang dep : libgcc libstdc++ glibc hyprutils libhyprutils.so=13-64
+hyprutils dep : pixman libpixman-1.so=0-64
+iana-etc dep : 
+icu dep : glibc libstdc++ libgcc sh
+imath dep : glibc libgcc libstdc++
+inetutils explicit : glibc pam libcap readline ncurses libxcrypt libpam.so=0-64 libcrypt.so=2-64 libreadline.so=8-64 libncursesw.so=6-64
+informant explicit : python python-docopt python-dateutil python-feedparser python-html2text python-cachecontrol python-psutil
+intel-oneapi-common dep : sh
+intel-oneapi-compiler-dpcpp-cpp-runtime-libs dep : intel-oneapi-compiler-shared-runtime-libs intel-oneapi-openmp-offload intel-oneapi-umf intel-oneapi-tbb intel-oneapi-common
+intel-oneapi-compiler-shared-runtime-libs dep : intel-oneapi-common intel-oneapi-openmp glibc libgcc libstdc++ zlib
+intel-oneapi-openmp dep : intel-oneapi-common intel-oneapi-tcm sh glibc libgcc
+intel-oneapi-openmp-offload dep : intel-oneapi-openmp intel-oneapi-umf intel-oneapi-compiler-shared-runtime-libs level-zero-loader glibc libgcc libstdc++ zlib
+intel-oneapi-tbb dep : intel-oneapi-common intel-oneapi-tcm sh libgcc libstdc++ glibc hwloc
+intel-oneapi-tcm dep : intel-oneapi-common glibc libgcc libstdc++ hwloc
+intel-oneapi-umf dep : intel-oneapi-common intel-oneapi-tcm glibc hwloc
+intel-ucode explicit : 
+iproute2 dep : glibc libxtables.so=12-64 libcap libcap.so=2-64 libelf libbpf libbpf.so=1-64
+iptables dep : bash glibc libmnl libnetfilter_conntrack libnfnetlink libnftnl libpcap nftables
+iputils dep : libcap libidn2
+iso-codes dep : 
+iw explicit : libnl
+jack-example-tools dep : glibc alsa-lib libasound.so=2-64 jack libjack.so=0-64 libsamplerate libsamplerate.so=0-64 libsndfile libsndfile.so=1-64 readline libreadline.so=8-64 zita-alsa-pcmi libzita-alsa-pcmi.so=0-64 zita-resampler libzita-resampler.so=1-64
+jansson dep : glibc
+jbigkit dep : glibc
+jc explicit : python python-pygments python-ruamel-yaml python-xmltodict
+jellyfin-ffmpeg dep : glibc alsa-lib bzip2 fontconfig fribidi gmp gnutls lame libass.so=9-64 libbluray.so=4-64 libchromaprint.so=1-64 libdav1d.so=7-64 libdrm libfreetype.so=6-64 libgcc_s.so=1-64 libopenmpt.so=0-64 libplacebo.so=387-64 libtheora libva.so=2-64 libva-drm.so=2-64 libvdpau libvorbisenc.so=2-64 libvorbis.so=0-64 libvpx.so=12-64 libwebp libx11 libx264.so=165-64 libx265.so=217-64 libxext libxml2 libzimg.so=2-64 ocl-icd onevpl opus shaderc sndio srt svt-av1 vulkan-icd-loader xz zlib zvbi
+jellyfin-server explicit : glibc libgcc libstdc++ aspnet-runtime-10.0 bash sqlite fontconfig jellyfin-ffmpeg jemalloc
+jellyfin-web dep : 
+jemalloc dep : glibc libgcc libgcc_s.so=1-64 libstdc++ libstdc++.so=6-64
+jq explicit : glibc oniguruma
+js140 dep : glibc libgcc libstdc++ readline sh zlib
+json-c dep : glibc
+json-glib dep : glib2 glibc libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64
+jsoncpp dep : glibc libgcc libstdc++
+kakoune explicit : libgcc libstdc++
+kbd dep : glibc gzip pam
+keyutils dep : glibc sh
+kmod dep : glibc zlib openssl xz zstd
+krb5 dep : bash e2fsprogs glibc keyutils libldap libverto-module-base openssl lmdb libcom_err.so=2-64 libkeyutils.so=1-64 libss.so=2-64 libverto.so=1-64
+l-smash dep : glibc
+lame dep : glibc mpg123 ncurses
+lapack dep : blas gcc-libs glibc
+lcms2 dep : glibc libjpeg-turbo libtiff
+leancrypto dep : glibc
+less dep : glibc ncurses pcre2
+level-zero-loader dep : glibc libgcc libstdc++
+libabw dep : librevenge libxml2 zlib glibc libstdc++ libgcc
+libadwaita dep : fribidi glib2 glibc graphene gtk4 ministream pango libgtk-4.so=1-64
+libaec dep : glibc
+libappindicator dep : glib2 glibc gtk3 libdbusmenu-glib libdbusmenu-gtk3
+libarchive dep : acl bzip2 glibc libxml2 lz4 openssl xz zlib zstd libacl.so=1-64 libbz2.so=1.0-64 libxml2.so=16-64 libcrypto.so=4-64 liblzma.so=5-64 libz.so=1-64 libzstd.so=1-64
+libasan dep : glibc>=2.27 libgcc libstdc++
+libass dep : fontconfig fribidi glibc harfbuzz libfreetype.so=6-64 libunibreak
+libassuan dep : glibc libgpg-error sh
+libasyncns dep : glibc
+libatasmart dep : glibc systemd-libs
+libatomic dep : glibc>=2.27
+libatomic_ops dep : glibc
+libavc1394 dep : glibc libraw1394
+libavif dep : aom dav1d glibc libgcc libjpeg-turbo libpng libstdc++ libwebp libxml2 libyuv rav1e svt-av1
+libb2 dep : gcc-libs glibc
+libblake3 dep : glibc libgcc onetbb
+libblockdev dep : glib2 libglib-2.0.so=0-64 libgio-2.0.so=0-64 libgobject-2.0.so=0-64 glibc kmod libkmod.so=2-64 systemd-libs libudev.so=1-64
+libblockdev-crypto dep : cryptsetup libcryptsetup.so=12-64 device-mapper libdevmapper.so=1.02-64 glib2 libglib-2.0.so=0-64 glibc keyutils libkeyutils.so=1-64 libblockdev=3.6.0 libbd_utils.so=3-64 libgcc nss util-linux-libs libblkid.so=1-64 volume_key
+libblockdev-fs dep : e2fsprogs libext2fs.so=2-64 libe2p.so=2-64 glib2 libglib-2.0.so=0-64 glibc libblockdev=3.6.0 libbd_utils.so=3-64 libbytesize libgcc parted util-linux-libs libblkid.so=1-64 libmount.so=1-64 libuuid.so=1-64
+libblockdev-loop dep : glib2 libglib-2.0.so=0-64 glibc libblockdev=3.6.0 libbd_utils.so=3-64 libgcc
+libblockdev-mdraid dep : glib2 libglib-2.0.so=0-64 glibc libblockdev=3.6.0 libbd_utils.so=3-64 libbytesize libgcc mdadm
+libblockdev-nvme dep : glib2 libglib-2.0.so=0-64 glibc libblockdev=3.6.0 libbd_utils.so=3-64 libnvme
+libblockdev-part dep : glib2 libglib-2.0.so=0-64 glibc libblockdev=3.6.0 libbd_utils.so=3-64 util-linux-libs libfdisk.so=1-64
+libblockdev-smart dep : glib2 libglib-2.0.so=0-64 glibc json-glib libatasmart libblockdev=3.6.0 libbd_utils.so=3-64
+libblockdev-swap dep : glib2 libglib-2.0.so=0-64 glibc libblockdev=3.6.0 libbd_utils.so=3-64 libgcc util-linux-libs libblkid.so=1-64
+libbluray dep : fontconfig glibc libfreetype.so=6-64 libxml2
+libbpf dep : glibc libelf linux-api-headers zlib
+libbs2b dep : glibc libsndfile libstdc++ libsndfile.so=1-64
+libbsd dep : glibc libmd
+libbytesize dep : glibc gmp mpfr pcre2
+libcap dep : glibc pam
+libcap-ng dep : glibc
+libcdio dep : glibc libgcc libstdc++ ncurses
+libcdio-paranoia dep : glibc libcdio
+libcdr dep : lcms2 icu librevenge zlib glibc libstdc++ libgcc
+libcloudproviders dep : libgcc glib2 glibc
+libcmis dep : boost-libs curl libxml2 glibc libstdc++ libgcc
+libcolord dep : glib2 glibc lcms2 libgcc systemd-libs
+libcpuid dep : glibc
+libcups dep : gnutls avahi glibc zlib sh
+libdaemon dep : glibc
+libdatachannel dep : glibc libstdc++ libgcc openssl libjuice libsrtp
+libdatrie dep : glibc
+libdbusmenu-glib dep : glib2 glibc
+libdbusmenu-gtk3 dep : libdbusmenu-glib at-spi2-core gdk-pixbuf2 glib2 glibc gtk3 pango
+libde265 dep : glibc libgcc libstdc++
+libdeflate dep : glibc
+libdisplay-info dep : glibc
+libdovi dep : glibc libgcc
+libdrm dep : libpciaccess glibc
+libdvdnav dep : glibc libdvdread
+libdvdread dep : glibc
+libe-book dep : librevenge libxml2 liblangtag zlib icu glibc libstdc++ libgcc
+libebml dep : glibc libgcc libstdc++
+libebur128 dep : glibc
+libedit dep : glibc libncursesw.so=6-64 ncurses
+libelf dep : bzip2 libbz2.so=1.0-64 curl libcurl.so=4-64 glibc json-c xz liblzma.so=5-64 zlib zstd libzstd.so=1-64
+libepoxy dep : glibc libglvnd libx11
+libepubgen dep : librevenge glibc libstdc++ libgcc
+libetonyek dep : libxml2 zlib librevenge liblangtag libstdc++ libgcc glibc
+libev dep : glibc
+libevdev dep : glibc
+libevent dep : glibc openssl
+libexif dep : glibc
+libexttextcat dep : glibc
+libfdk-aac dep : glibc
+libffi dep : glibc
+libfreeaptx dep : glibc
+libfreehand dep : librevenge lcms2 zlib glibc libstdc++ libgcc
+libgcc dep : glibc>=2.27
+libgcrypt dep : libgpg-error glibc
+libgfortran dep : glibc>=2.27 libgcc
+libgig dep : libgcc libstdc++ glibc util-linux-libs libsndfile libsndfile.so=1-64
+libgirepository dep : glib2 glibc libffi libffi.so=8-64 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgmodule-2.0.so=0-64
+libgit2 dep : libgcc glibc llhttp zlib libssh2 libssh2.so=1-64 openssl libcrypto.so=4-64 libssl.so=4-64 pcre2 libpcre2-8.so=0-64
+libglvnd dep : libxext mesa opengl-driver
+libgomp dep : glibc>=2.27
+libgpg-error dep : glibc sh
+libgtop dep : glib2 glibc libxau
+libgudev dep : glib2 glibc libgcc libsystemd libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libudev.so=1-64
+libharu dep : libpng zlib
+libheif dep : aom libaom.so=3-64 glibc libgcc_s.so=1-64 libde265 libgcc libgcc_s.so=1-64 libstdc++ libstdc++.so=6-64 libwebp libsharpyuv.so=0-64 openh264 libopenh264.so=8-64 openh264 libopenh264.so=8-64 x264 libx264.so=165-64 x265 libx265.so=217-64
+libhwasan dep : glibc>=2.27 libgcc libstdc++
+libical dep : glib2 glibc icu libgcc libstdc++ libxml2
+libice dep : glibc xorgproto
+libidn2 dep : libunistring libunistring.so=5-64
+libiec61883 dep : libraw1394
+libimobiledevice dep : glibc libimobiledevice-glue libplist libtatsu libusbmuxd openssl readline
+libimobiledevice-glue dep : glibc libplist
+libinih dep : libgcc libstdc++ glibc
+libinput dep : glibc libevdev libgcc libwacom lua mtdev systemd-libs
+libisl dep : gmp
+libixion dep : boost-libs python glibc libstdc++ libgcc
+libjpeg-turbo dep : glibc
+libjuice dep : glibc
+libjxl dep : brotli giflib glibc gperftools libgcc highway libjpeg-turbo libpng libstdc++
+libksba dep : bash libgpg-error glibc
+liblangtag dep : libxml2 glib2 glibc
+liblc3 dep : glibc
+libldac dep : glibc
+libldap dep : glibc libsasl libsasl2.so=3-64 openssl libcrypto.so=4-64
+libliftoff dep : glibc libdrm
+liblo dep : glibc
+liblrdf dep : raptor
+liblsan dep : glibc>=2.27 libgcc libstdc++
+libltc dep : glibc
+libmakepkg-dropins dep : awk bash coreutils findutils grep sed binutils
+libmanette dep : glib2 glibc hidapi libevdev libgcc libgudev
+libmatroska dep : libebml.so=5-64
+libmbim dep : bash glib2 glibc libgcc
+libmd dep : glibc
+libmicrohttpd dep : glibc gnutls
+libmm-glib dep : glib2 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64 glibc libgcc
+libmnl dep : glibc
+libmodplug dep : glibc libstdc++
+libmpc dep : glibc gmp mpfr
+libmpdclient dep : glibc
+libmspub dep : libwpd icu librevenge zlib glibc libstdc++ libgcc
+libmtp dep : glibc libgcrypt libusb
+libmwaw dep : librevenge zlib glibc libstdc++ libgcc
+libmysofa dep : glibc zlib
+libndp dep : glibc
+libnetfilter_conntrack dep : glibc libnfnetlink libmnl
+libnewt dep : glibc gpm popt slang
+libnfnetlink dep : glibc
+libnftnl dep : glibc libmnl
+libnghttp2 dep : glibc
+libnghttp3 dep : glibc
+libngtcp2 dep : glibc openssl libssl.so=4-64 gnutls
+libnice dep : glib2 glibc gnutls gupnp-igd
+libnl dep : glibc gcc-libs
+libnm dep : glib2 glibc libgcc nspr nss systemd-libs util-linux-libs
+libnma dep : libnma-common=1.10.6-3 gtk3
+libnma-common dep : dconf gcr-4 iso-codes libnm mobile-broadband-provider-info
+libnma-gtk4 dep : libnma-common=1.10.6-3 gtk4
+libnotify dep : gdk-pixbuf2 glib2 glibc libgcc
+libnsl dep : glibc libtirpc
+libnumbertext dep : glibc libstdc++ libgcc
+libnvme dep : dbus libgcc glibc json-c keyutils liburing openssl
+libobjc dep : glibc>=2.27 libgcc
+libodfgen dep : librevenge libxml2 libgcc libstdc++ glibc
+libogg dep : glibc
+libopenmpt dep : flac glibc libgcc libogg libpulse libsndfile libstdc++ libvorbis mpg123 portaudio zlib
+liborcus dep : libixion glibc libstdc++ libgcc boost-libs zlib python
+libp11-kit dep : glibc libffi libtasn1
+libpagemaker dep : librevenge glibc libstdc++ libgcc
+libpathrs dep : glibc libgcc
+libpcap dep : glibc libnl sh libdbus-1.so=3-64
+libpciaccess dep : glibc zlib
+libpgm dep : glibc
+libpipeline dep : glibc
+libpipewire dep : dbus libdbus-1.so=3-64 glib2 libglib-2.0.so=0-64 glibc libgcc systemd-libs libsystemd.so=0-64 libudev.so=1-64
+libplacebo dep : vulkan-icd-loader glslang lcms2 shaderc glibc libgcc libstdc++ libunwind libdovi xxhash libdovi.so=3-64 liblcms2.so=2-64 libshaderc_shared.so=1-64 libvulkan.so=1-64
+libplist dep : glibc libgcc libstdc++
+libpng dep : zlib sh
+libproxy dep : curl duktape gcc-libs glib2 glibc
+libpsl dep : libidn2 libunistring libidn2.so=0-64 libunistring.so=5-64
+libpulse dep : bash dbus glib2 glibc libasyncns libsndfile libxcb systemd-libs
+libqmi dep : bash glib2 glibc libgcc libgudev libmbim libqrtr-glib
+libqrtr-glib dep : glib2 glibc libgcc
+libquadmath dep : glibc>=2.27 libgcc
+libqxp dep : librevenge icu glibc libstdc++ libgcc
+libraw dep : glibc lcms2 libgcc libgomp libjpeg-turbo libstdc++ zlib
+libraw1394 dep : glibc
+libreoffice-fresh explicit : curl>=7.20.0 hunspell>=1.2.8 python libwpd>=0.9.2 libwps neon>=0.28.6 pango nspr libjpeg-turbo libxrandr libgl redland hyphen lpsolve libstdc++ libgcc sh graphite icu libxslt lcms2 poppler libvisio libetonyek libodfgen libcdr libmspub harfbuzz-icu nss clucene hicolor-icon-theme libpagemaker libxinerama libabw libmwaw libe-book libcups liblangtag libexttextcat liborcus libwebp libcmis libtommath libzmf libatomic_ops xmlsec libnumbertext gpgmepp libfreehand libstaroffice libepubgen libqxp libepoxy zxing-cpp xdg-utils libldap fontconfig zlib libpng freetype2 raptor libxml2 cairo libx11 expat glib2 boost-libs libtiff dbus glibc librevenge libxext openjpeg2 argon2 md4c
+librevenge dep : zlib glibc libstdc++ libgcc
+librist dep : cjson glibc libmicrohttpd lz4 mbedtls3
+librsvg dep : cairo dav1d fontconfig freetype2 gdk-pixbuf2 glib2 glibc harfbuzz libgcc libxml2 pango
+libsamplerate dep : glibc
+libsasl dep : glibc gdbm libgdbm.so=6-64 openssl libcrypto.so=4-64
+libseccomp dep : glibc
+libsecret dep : glib2 glibc libgcrypt tpm2-tss
+libshout dep : libvorbis libtheora speex openssl
+libsigc++ dep : glibc libgcc libstdc++
+libsixel dep : curl gdk-pixbuf2 glib2 glibc libjpeg-turbo libpng
+libsm dep : libice util-linux-libs xorgproto glibc
+libsndfile dep : glibc flac libFLAC.so=14-64 lame libmp3lame.so=0-64 libogg libogg.so=0-64 libvorbis libvorbis.so=0-64 libvorbisenc.so=2-64 mpg123 libmpg123.so=0-64 opus libopus.so=0-64
+libsodium dep : glibc
+libsoup3 dep : brotli glib-networking glib2 glibc krb5 libnghttp2 libpsl libsysprof-capture sqlite zlib zstd libbrotlidec.so=1-64 libgssapi_krb5.so=2-64 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64 libpsl.so=5-64
+libsoxr dep : glibc libgcc libgomp
+libspeechd dep : glib2 libtool
+libspnav dep : glibc libx11
+libsquish dep : glibc libgcc libstdc++
+libsrtp dep : glibc nspr nss
+libssh dep : glibc openssl zlib
+libssh2 dep : glibc openssl zlib
+libstaroffice dep : librevenge zlib glibc libstdc++ libgcc
+libstdc++ dep : glibc>=2.27 libgcc
+libstemmer dep : glibc
+libsysprof-capture dep : 
+libtasn1 dep : glibc
+libtatsu dep : curl glibc libplist
+libteam dep : bash glibc jansson libdaemon libdbus libnl zeromq
+libthai dep : glibc libdatrie
+libtheora dep : glibc libogg
+libtiff dep : libstdc++ glibc jbigkit libdeflate libjpeg-turbo libjpeg.so=8-64 libwebp xz zlib zstd
+libtirpc dep : krb5 glibc
+libtommath dep : glibc
+libtool dep : sh tar glibc
+libtorrent-rasterbar dep : boost-libs glibc libgcc libstdc++ openssl
+libtsan dep : glibc>=2.27 libgcc libstdc++
+libubsan dep : glibc>=2.27 libgcc libstdc++
+libunibreak dep : glibc
+libunistring dep : glibc
+libunwind dep : glibc xz zlib
+liburing dep : 
+libusb dep : glibc systemd-libs libudev.so=1-64
+libusbmuxd dep : glibc libgcc libimobiledevice-glue libplist
+libutempter dep : glibc
+libutf8proc dep : glibc
+libuv dep : glibc libnsl
+libva dep : glibc libdrm libgl libx11 libxcb libxext libxfixes wayland
+libvdpau dep : glibc libx11 libxext
+libverto dep : glibc libevent
+libvisio dep : libxml2 icu librevenge glibc libstdc++ libgcc
+libvlc dep : dbus glibc libgcc
+libvorbis dep : glibc libogg libogg.so=0-64
+libvpl dep : glibc libgcc libstdc++
+libvpx dep : glibc
+libwacom dep : glib2 libevdev libgudev glibc libgcc
+libwebp dep : glibc
+libwebsockets dep : glib2 glibc libcap libev libuv openssl systemd-libs zlib libcap.so=2-64 libglib-2.0.so=0-64
+libwireplumber dep : glibc libgcc libglib-2.0.so=0-64 libgmodule-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64 libpipewire-0.3.so=0-64
+libwpd dep : librevenge glibc libstdc++ libgcc
+libwps dep : librevenge libstdc++ libgcc glibc
+libwslay dep : 
+libx11 dep : libxcb glibc xorgproto
+libxau dep : glibc xorgproto
+libxcb dep : xcb-proto libxdmcp libxau glibc
+libxcomposite dep : libxfixes xorgproto libx11 glibc
+libxcrypt dep : glibc
+libxcursor dep : libxfixes libxrender default-cursors libx11 glibc xorgproto
+libxdamage dep : libxfixes xorgproto libx11 glibc
+libxdmcp dep : glibc xorgproto
+libxext dep : libx11 glibc xorgproto
+libxfce4ui dep : libxfce4util gtk3 xfconf libsm startup-notification libgtop libepoxy hicolor-icon-theme libgudev
+libxfce4util dep : glib2
+libxfixes dep : libx11 xorgproto glibc
+libxft dep : fontconfig libxrender libx11 freetype2 glibc xorgproto
+libxi dep : libxext libxfixes libx11 glibc xorgproto
+libxinerama dep : libxext libx11 glibc xorgproto
+libxkbcommon dep : glibc libxml2 xkeyboard-config
+libxkbcommon-doc explicit : 
+libxkbcommon-x11 dep : glibc libxcb libxkbcommon libxkbcommon.so=0-64
+libxml2 dep : bash glibc icu readline zlib libicuuc.so=78-64
+libxmlb dep : glib2 glibc libgcc libstemmer xz zstd
+libxmu dep : libxext libxt libx11 xorgproto glibc
+libxpresent dep : libxfixes libxrandr libxext libx11 glibc xorgproto
+libxrandr dep : libxext libxrender libx11 glibc
+libxrender dep : libx11 glibc xorgproto
+libxshmfence dep : glibc
+libxslt dep : bash glibc libxml2
+libxss dep : libxext libx11 glibc xorgproto
+libxt dep : libsm libx11 libice glibc xorgproto
+libxtst dep : libxext libxi libx11 glibc xorgproto
+libxv dep : libxext libx11 glibc xorgproto
+libxxf86vm dep : libxext libx11 glibc xorgproto
+libyaml dep : glibc
+libyuv dep : libgcc libstdc++ libjpeg-turbo
+libzmf dep : librevenge libpng zlib icu glibc libstdc++ libgcc
+licenses dep : 
+lighttpd explicit : pcre2
+lilv dep : glibc serd libserd-0.so=0-64 sord libsord-0.so=0-64 sratom libsratom-0.so=0-64 lv2 zix
+limine explicit : glibc
+linux explicit : coreutils initramfs kmod
+linux-api-headers dep : 
+linux-firmware-amd explicit : linux-firmware-whence
+linux-firmware-amdgpu explicit : linux-firmware-whence
+linux-firmware-intel explicit : linux-firmware-whence
+linux-firmware-other explicit : 
+linux-firmware-radeon explicit : linux-firmware-whence
+linux-firmware-realtek explicit : linux-firmware-whence
+linux-firmware-whence dep : 
+lld explicit : llvm-libs libstdc++ glibc zlib zstd
+llhttp dep : glibc
+llvm dep : llvm-libs llvm-lit curl perl libstdc++ glibc libgcc
+llvm-libs dep : libgcc glibc libstdc++ zlib zstd libffi libedit libxml2
+llvm-lit dep : python
+lm_sensors dep : bash glibc
+lmdb dep : glibc
+lmms explicit : libgcc libstdc++ glibc hicolor-icon-theme libx11 libxcb qt5-base qt5-x11extras sdl12-compat alsa-lib libasound.so=2-64 fftw libfftw3f.so=3-64 fluidsynth libfluidsynth.so=3-64 lame libmp3lame.so=0-64 libgig libgig.so=14-64 libogg libogg.so=0-64 libpulse libpulse.so=0-64 libsamplerate libsamplerate.so=0-64 libsndfile libsndfile.so=1-64 libvorbis libvorbis.so=0-64 libvorbisenc.so=2-64 libvorbisfile.so=3-64 portaudio libportaudio.so=2-64 sndio libsndio.so=9-64 stk libstk-5.0.0.so=libstk-5.0.0.so-64
+log4cplus dep : libatomic libgcc libstdc++ glibc
+lowdown dep : glibc libmd
+lpsolve dep : glibc
+lshw explicit : hwdata
+lsof explicit : glibc libtirpc
+lua dep : readline
+lua51 dep : readline
+lua54 dep : readline
+luajit dep : glibc libgcc
+lv2 dep : 
+ly explicit : pam glibc libxcb
+lz4 dep : glibc
+lzo dep : glibc
+m4 dep : glibc
+mailcap dep : 
+make dep : glibc guile
+mako explicit : cairo gdk-pixbuf2 glib2 glibc pango systemd-libs wayland
+man-db explicit : bash gdbm zlib groff libpipeline less libseccomp glibc
+man-pages explicit : 
+manifold dep : glibc libgcc libstdc++ nanobind pybind11 onetbb
+materialx dep : glibc libstdc++ libgcc glfw libglvnd libx11 libxt python python-setuptools opencolorio dos2unix zenity hicolor-icon-theme
+mbedtls3 dep : glibc sh
+md4c dep : glibc
+mdadm dep : glibc systemd
+mercurial dep : python
+mesa dep : expat glibc libdrm libelf libgcc libglvnd libstdc++ libx11 libxcb libxext libxshmfence libxxf86vm llvm-libs lm_sensors spirv-tools wayland zlib zstd
+midi_matrix.lv2 explicit : glibc libglvnd libx11 lv2-host glew libGLEW.so=2.3-64
+ministream dep : glibc glib2
+miniupnpc dep : sh glibc
+minizip dep : glibc zlib
+minizip-ng dep : bzip2 glibc openssl xz zlib-ng zstd
+mkinitcpio dep : awk mkinitcpio-busybox kmod util-linux libarchive coreutils bash binutils diffutils findutils grep gzip filesystem zstd systemd
+mkinitcpio-busybox dep : glibc libxcrypt
+mobile-broadband-provider-info dep : 
+moreutils explicit : perl perl-ipc-run perl-timedate perl-time-duration
+mpdecimal dep : glibc libgcc libstdc++
+mpfr dep : glibc gmp
+mpg123 dep : alsa-lib glibc
+mpv explicit : alsa-lib curl desktop-file-utils ffmpeg glibc hicolor-icon-theme jack lcms2 libarchive libass libbluray libcdio libcdio-paranoia libdisplay-info libdrm libdvdnav libdvdread libegl libgl libglvnd libjpeg-turbo libplacebo libpulse libsixel libva libvdpau libx11 libxext libxkbcommon libxpresent libxrandr libxss libxv luajit mesa mujs libpipewire rubberband sdl2 openal uchardet vapoursynth vulkan-icd-loader wayland zlib libasound.so=2-64 libavcodec.so=63-64 libavdevice.so=63-64 libavfilter.so=12-64 libavformat.so=63-64 libavutil.so=61-64 libdisplay-info.so=3-64 libswresample.so=7-64 libswscale.so=10-64 libjack.so=0-64 liblcms2.so=2-64 libarchive.so=13-64 libass.so=9-64 libbluray.so=4-64 libjpeg.so=8-64 libplacebo.so=387-64 libpulse.so=0-64 libva.so=2-64 libva-drm.so=2-64 libva-wayland.so=2-64 libva-x11.so=2-64 libxkbcommon.so=0-64 librubberband.so=3-64
+mtdev dep : glibc
+mujs dep : glibc readline
+mxml dep : glibc
+namcap explicit : binutils elfutils licenses pkgconf pyalpm python python-license-expression python-pyelftools
+nanobind dep : python robin-map
+nasm explicit : glibc zlib
+ncurses dep : glibc libgcc libstdc++
+neatvnc dep : glibc gmp gnutls libaml.so=1-64 libavcodec.so=63-64 libdrm libpixman-1.so=0-64 libturbojpeg.so=0-64 mesa nettle zlib
+neon dep : ca-certificates expat glibc krb5 openssl zlib
+net-tools explicit : glibc
+nettle dep : glibc gmp
+network-manager-applet explicit : libappindicator-gtk3 libmm-glib libnma libsecret networkmanager nm-connection-editor
+networkmanager explicit : audit bash curl glib2 glibc iproute2 jansson libbpf libgcc libmm-glib libndp libnewt libnm libpsl libteam mobile-broadband-provider-info nspr nss readline slang systemd-libs wpa_supplicant
+networkmanager-dmenu explicit : python glib2 libnm networkmanager python-gobject
+networkmanager-openvpn explicit : glib2 glibc gtk4 libgcc libnm libnma-gtk4 libsecret networkmanager-vpn-plugin-openvpn=1.12.5-2
+networkmanager-vpn-plugin-openvpn dep : glib2 glibc libgcc libnm openvpn
+new-session-manager explicit : gcc-libs glibc libjack.so=0-64 liblo.so=7-64
+nftables dep : glibc gmp jansson libmnl libnftnl readline
+nginx explicit : glibc pcre2 zlib openssl mailcap libxcrypt
+nginx-mod-stream dep : nginx=1.30.8 glibc
+ninja dep : glibc libgcc libstdc++
+nix explicit : aws-crt-cpp aws-c-auth aws-c-common boost-libs brotli curl editline gc glibc libgcc libstdc++ libarchive libblake3 libcpuid libgit2 libseccomp libsodium lowdown nix-busybox nlohmann-json openssl sqlite zstd
+nix-busybox dep : 
+njconnect explicit : glibc jack libjack.so=0-64 ncurses libncursesw.so=6-64
+nlohmann-json dep : 
+nm-connection-editor dep : jansson libnma
+node-gyp dep : nodejs nodejs-nopt semver
+nodejs dep : abseil-cpp ada brotli c-ares icu libffi libnghttp2 libnghttp3 libngtcp2 libuv openssl simdjson zlib zstd
+nodejs-nopt dep : nodejs
+noto-fonts dep : 
+noto-fonts-cjk dep : 
+npm explicit : node-gyp nodejs>=20.17.0 nodejs-nopt semver
+npth dep : glibc sh
+nspr dep : glibc sh
+nss dep : glibc libgcc libstdc++ nspr p11-kit sh sqlite
+numactl dep : glibc
+nushell explicit : curl glibc libgcc libgit2 libssh2 openssl sqlite3 zstd
+obs-studio explicit : alsa-lib cef curl ffmpeg fontconfig freetype2 glib2 glibc hicolor-icon-theme jack jansson libdatachannel libdrm libfdk-aac libgcc libglvnd libpipewire libpulse libstdc++ libva libvpl libx11 libxcb libxkbcommon luajit mbedtls3 pciutils python qrcodegencpp-cmake qt6-base qt6-svg rnnoise speexdsp systemd-libs util-linux-libs v4l-utils wayland x264 zlib
+ocl-icd dep : glibc
+ollama explicit : libgcc libstdc++ glibc
+ollama-vulkan explicit : libgcc libstdc++ glibc ollama vulkan-icd-loader
+onetbb dep : glibc hwloc libgcc libstdc++
+oniguruma dep : 
+openal dep : glibc libgcc libstdc++
+openbsd-netcat explicit : glibc libbsd
+opencolorio dep : freeglut glew lcms2 expat yaml-cpp imath pystring minizip-ng openexr glibc libgcc libstdc++ glu
+opencore-amr dep : glibc
+openexr dep : glibc imath libdeflate libgcc libstdc++ openjph zstd
+openfec dep : glibc
+openh264 dep : glibc libgcc libstdc++
+openimagedenoise dep : intel-tbb glibc libgcc libstdc++
+openimageio dep : openexr openjph giflib openjpeg2 libtiff libjpeg-turbo opencolorio libpng libraw libwebp pugixml libjxl libheif freetype2 libstdc++ glibc zlib libgcc
+openjpeg2 dep : libpng libtiff lcms2 glibc
+openjph dep : glibc libgcc libstdc++ libtiff
+openpgl dep : onetbb
+openresolv explicit : bash
+openshadinglanguage dep : openimageio imath freetype2 libpng libtiff zlib pugixml ncurses clang qt6-base fmt glibc llvm-libs libstdc++
+openssh explicit : glibc krb5 libkrb5.so=3-64 libgssapi_krb5.so=2-64 libedit libedit.so=0-64 libxcrypt libcrypt.so=2-64 openssl libcrypto.so=4-64 pam libpam.so=0-64 zlib libz.so=1-64
+openssl dep : brotli glibc zlib zstd
+openssl-3 dep : brotli glibc zlib zstd
+opensubdiv dep : ptex intel-tbb libxcursor xorg-xrandr libxinerama libxi
+openvdb dep : boost-libs intel-tbb zlib jemalloc blosc log4cplus imath robin-map libgcc libstdc++ glibc
+openvpn explicit : libcap-ng libcap-ng.so=0-64 libnl libnl-genl-3.so=200-64 libnl-3.so=200-64 lz4 lzo liblzo2.so=2-64 openssl libcrypto.so=4-64 libssl.so=4-64 pkcs11-helper libpkcs11-helper.so=1-64 systemd-libs libsystemd.so=0-64
+openxr dep : jsoncpp libx11 vulkan-icd-loader libglvnd libxrandr libxxf86vm libstdc++ libgcc glibc
+opus dep : glibc
+orc dep : glibc
+osc2midi explicit : glibc jack liblo
+otf-font-awesome dep : 
+p11-kit dep : coreutils glibc libtasn1 libp11-kit=0.26.6-1 libp11-kit.so=0-64
+pacman dep : bash coreutils curl libcurl.so=4-64 gawk gettext glibc gnupg gpgme libgpgme.so=45-64 grep libarchive libarchive.so=13-64 openssl libcrypto.so=4-64 pacman-mirrorlist systemd libmakepkg-dropins
+pacman-contrib explicit : pacman
+pacman-justify-git explicit : glibc pacman
+pacman-justify-git-debug explicit : 
+pacman-mirrorlist dep : 
+pam dep : audit glibc libaudit.so=1-64 libcrypt.so=2-64 libnsl libtirpc libxcrypt pambase systemd-libs
+pambase dep : 
+pango dep : cairo fontconfig freetype2 fribidi glib2 glibc harfbuzz libsysprof-capture libthai libx11 libxft libxrender
+pangomm dep : cairomm glib2 glibc glibmm libgcc libsigc++ libstdc++ pango libcairomm-1.0.so=1-64 libglibmm-2.4.so=1-64 libsigc-2.0.so=0-64
+parallel dep : perl procps
+parted dep : glibc device-mapper libdevmapper.so=1.02-64 util-linux-libs libblkid.so=1-64 libuuid.so=1-64 readline libncursesw.so=6-64 ncurses libncursesw.so=6-64
+pass explicit : bash gnupg tree
+passim dep : avahi glib2 libgio-2.0.so=0-64 gnutls hicolor-icon-theme libsoup3 libsoup-3.0.so=0-64
+patch dep : glibc attr
+pciutils dep : glibc hwdata kmod systemd-libs
+pcre dep : glibc libgcc libstdc++ readline zlib bzip2 bash
+pcre2 dep : bzip2 glibc readline zlib
+pcsclite dep : libsystemd.so=0-64 libudev.so=1-64 libpolkit-gobject-1.so=0-64
+pd explicit : glibc hicolor-icon-theme sh tcl tk alsa-lib libasound.so=2-64 fftw libfftw3f.so=3-64 jack libjack.so=0-64 portaudio libportaudio.so=2-64 portmidi libportmidi.so=2-64
+perl dep : gdbm>=1.17 db5.3 glibc libxcrypt libcrypt.so=2-64
+perl-encode-locale dep : perl
+perl-error dep : perl
+perl-file-basedir dep : perl-ipc-system-simple
+perl-file-desktopentry dep : perl-file-basedir perl-uri
+perl-file-mimeinfo dep : perl-encode-locale perl-file-basedir perl-file-desktopentry shared-mime-info
+perl-io-tty dep : glibc
+perl-ipc-run dep : perl perl-io-tty
+perl-ipc-system-simple dep : perl
+perl-mailtools dep : perl-timedate
+perl-mime-base32 dep : perl
+perl-time-duration dep : perl
+perl-timedate dep : perl
+perl-uri dep : perl perl-mime-base32
+pinentry dep : glibc ncurses libassuan libsecret glib2 libglib-2.0.so=0-64 libncursesw.so=6-64 libsecret-1.so=0-64
+pipewire explicit : libpipewire=1:1.6.11-2 libpipewire-0.3.so=0-64 dbus libdbus-1.so=3-64 glibc libgcc ncurses libncursesw.so=6-64 readline libreadline.so=8-64
+pipewire-alsa dep : pipewire-audio=1:1.6.11-2 pipewire=1:1.6.11-2 pipewire-session-manager
+pipewire-audio dep : libpipewire=1:1.6.11-2 libpipewire-0.3.so=0-64 pipewire=1:1.6.11-2 alsa-card-profiles alsa-lib libasound.so=2-64 bluez-libs libbluetooth.so=3-64 dbus libdbus-1.so=3-64 fftw libfftw3f.so=3-64 glib2 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64 glibc libebur128 libfdk-aac libfdk-aac.so=2-64 libfreeaptx libfreeaptx.so=0-64 libgcc liblc3 liblc3.so=1-64 libldac libldacBT_enc.so=2-64 libmysofa libmysofa.so=1-64 libsndfile libsndfile.so=1-64 libstdc++ libusb libusb-1.0.so=0-64 lilv liblilv-0.so=0-64 opus libopus.so=0-64 sbc libsbc.so=1-64 spandsp libspandsp.so=4-64 systemd-libs webrtc-audio-processing-1 libwebrtc-audio-processing-1.so=3-64
+pipewire-jack dep : libpipewire=1:1.6.11-2 libpipewire-0.3.so=0-64 pipewire-audio=1:1.6.11-2 pipewire=1:1.6.11-2 glibc pipewire-session-manager sh
+pipewire-roc dep : libpipewire=1:1.6.11-2 libpipewire-0.3.so=0-64 pipewire-audio=1:1.6.11-2 pipewire=1:1.6.11-2 glibc libgcc roc-toolkit libroc.so=0.4-64
+pixman dep : glibc
+pkcs11-helper dep : gnutls nss openssl
+pkgconf dep : glibc
+playerctl dep : glib2 glibc
+polkit dep : duktape expat glib2 glibc libgcc pam systemd systemd-libs
+poppler dep : libjpeg-turbo libgcc libstdc++ cairo fontconfig openjpeg2 lcms2 nss curl gpgmepp nspr libpng freetype2 zlib libtiff glibc harfbuzz
+popt dep : glibc
+portaudio dep : glibc libgcc libstdc++ alsa-lib libasound.so=2-64 jack libjack.so=0-64
+portmidi dep : glibc alsa-lib libasound.so=2-64
+potrace dep : glibc zlib libz.so=1-64
+pps-tools dep : bash
+procps-ng dep : glibc ncurses libncursesw.so=6-64 systemd-libs
+protobuf dep : abseil-cpp glibc libgcc libstdc++ zlib
+psmisc dep : ncurses
+ptex dep : glibc zlib libgcc libstdc++ libdeflate
+pugixml dep : glibc libgcc libstdc++
+puzzles explicit : cairo gdk-pixbuf2 glib2 glibc gtk3 pango
+pyalpm dep : python pacman
+pybind11 dep : python
+pyside6 dep : glibc libgcc libstdc++ python qt6-base qt6-declarative shiboken6
+pystring dep : gcc-libs
+python dep : bzip2 expat gdbm libffi libnsl libxcrypt openssl-3 zlib tzdata mpdecimal zstd
+python-attrs dep : python
+python-autocommand dep : python
+python-beautifulsoup4 explicit : python python-soupsieve python-typing_extensions
+python-binaryornot dep : python
+python-blinker dep : python
+python-boolean.py dep : python
+python-brotlicffi dep : brotli glibc python python-cffi
+python-cachecontrol dep : python python-msgpack python-requests python-urllib3
+python-cairo dep : cairo python
+python-catalogus dep : python
+python-cattrs dep : python python-attrs python-typing_extensions
+python-certifi dep : ca-certificates python
+python-cffi dep : python-pycparser
+python-chardet dep : python
+python-charset-normalizer dep : python
+python-click dep : python
+python-configobj dep : python
+python-dateutil dep : python
+python-debian dep : python python-charset-normalizer
+python-decorator dep : python
+python-docopt dep : python
+python-dulwich dep : python python-urllib3
+python-fastbencode dep : glibc libgcc python
+python-feedparser dep : libxml2 python python-requests python-feedparser-sgmllib
+python-feedparser-sgmllib dep : python
+python-filelock dep : python
+python-flask dep : python python-blinker python-click python-itsdangerous python-jinja python-markupsafe python-werkzeug
+python-gobject dep : glib2 glibc gobject-introspection-runtime libffi python
+python-gpgme dep : gpgme python
+python-greenlet dep : python
+python-html2text dep : python
+python-i3ipc dep : python python-xlib
+python-idna dep : python
+python-itsdangerous dep : python
+python-jaraco.collections dep : python python-jaraco.text
+python-jaraco.context dep : python
+python-jaraco.functools dep : python python-more-itertools
+python-jaraco.text dep : python python-jaraco.functools python-jaraco.context python-autocommand python-more-itertools
+python-jinja dep : python python-markupsafe
+python-legacy-cgi dep : python
+python-license-expression dep : python python-boolean.py
+python-markupsafe dep : glibc python
+python-merge3 dep : python
+python-more-itertools dep : python
+python-msgpack dep : python
+python-numpy dep : cblas lapack python
+python-opengl dep : python freeglut
+python-packaging dep : python
+python-patiencediff dep : glibc libgcc python
+python-platformdirs dep : python
+python-psutil dep : glibc python
+python-pycparser dep : python
+python-pyelftools dep : glibc python
+python-pygments dep : python
+python-pyliblo dep : glibc liblo python
+python-pyparsing dep : python
+python-pysocks dep : python
+python-rdflib dep : python-pyparsing
+python-requests dep : ca-certificates python python-charset-normalizer python-idna python-urllib3 python-certifi
+python-ruamel-yaml dep : python-ruamel.yaml.clib
+python-ruamel.yaml.clib dep : python
+python-setuptools dep : python python-jaraco.collections python-jaraco.functools python-jaraco.text python-more-itertools python-packaging python-platformdirs python-wheel
+python-six dep : python
+python-soupsieve dep : python python-beautifulsoup4
+python-tomlkit dep : python
+python-typing_extensions dep : python
+python-urllib3 dep : python
+python-vcsgraph dep : glibc libgcc python
+python-watchdog dep : python
+python-werkzeug dep : python python-markupsafe
+python-wheel dep : python python-packaging
+python-xlib dep : python-six
+python-xmltodict dep : python
+python-yaml dep : glibc libyaml python
+qbittorrent explicit : glibc libgcc libstdc++ libtorrent-rasterbar openssl qt6-base zlib qt6-svg hicolor-icon-theme
+qrcodegencpp-cmake dep : glibc libstdc++ libgcc
+qt5-base dep : libjpeg-turbo xcb-util-keysyms xcb-util-renderutil libgl fontconfig harfbuzz xdg-utils shared-mime-info xcb-util-wm libxrender libxi sqlite xcb-util-image mesa tslib libinput libxkbcommon-x11 libproxy libcups double-conversion md4c qt5-translations
+qt5-declarative dep : qt5-base
+qt5-tools dep : qt5-base hicolor-icon-theme
+qt5-translations dep : 
+qt5-wayland explicit : qt5-declarative libxcomposite
+qt5-x11extras dep : qt5-base
+qt5-xmlpatterns dep : qt5-base
+qt6-base dep : brotli dbus double-conversion fontconfig freetype2 glib2 glibc harfbuzz icu krb5 libb2 libcups libdrm libgcc libgl libice libinput libjpeg-turbo libpng libproxy libsm libstdc++ liburing libx11 libxcb libxkbcommon libxkbcommon-x11 md4c mesa mtdev openssl pcre2 shared-mime-info sqlite systemd-libs tslib wayland xcb-util-cursor xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-wm xdg-utils zlib zstd qt6-translations
+qt6-declarative dep : glibc libgcc libstdc++ qt6-base
+qt6-svg dep : glibc libstdc++ qt6-base zlib
+qt6-translations dep : 
+qt6ct explicit : glibc libgcc libstdc++ qt6-base qt6-svg
+racket explicit : glibc libgcc ncurses lz4 zlib sh hicolor-icon-theme gtk3
+raptor dep : glibc libxml2 libxslt curl libcurl.so=4-64 icu libicuuc.so=78-64
+rasqal dep : glibc mpfr pcre2 sh raptor libraptor2.so=0-64
+rav1e dep : glibc libgcc
+readline dep : glibc libncursesw.so=6-64 ncurses
+realtime-privileges dep : 
+redland dep : rasqal>=0.9.26 raptor>=2.0.6 libltdl sh glibc
+reflector explicit : python
+reuse dep : python python-debian python-license-expression python-boolean.py python-jinja python-binaryornot python-attrs python-tomlkit python-click
+ripgrep explicit : glibc libgcc pcre2
+rnnoise dep : glibc
+rnote explicit : gtk4 glib2 libadwaita alsa-lib
+robin-map dep : 
+roc-toolkit dep : glibc libstdc++ libunwind libuv openssl openfec libopenfec.so=1-64 speexdsp libspeexdsp.so=1-64
+rocm-core dep : glibc libgcc
+rofi explicit : bash cairo gdk-pixbuf2 glib2 glibc hicolor-icon-theme libxcb libxkbcommon libxkbcommon-x11 pango startup-notification wayland xcb-imdkit xcb-util xcb-util-cursor xcb-util-keysyms xcb-util-wm
+rsync explicit : acl libacl.so=1-64 lz4 openssl popt xxhash libxxhash.so=0-64 zlib zstd
+rtkit dep : dbus glibc libcap polkit systemd-libs
+rtosc dep : glibc libgcc libstdc++
+rubberband dep : fftw libfftw3.so=3-64 glibc libgcc libsamplerate libsamplerate.so=0-64 libsndfile libsndfile.so=1-64
+runc dep : libpathrs libseccomp
+rust-script explicit : glibc libgcc
+s2n-tls dep : glibc libgcc openssl
+sbc dep : glibc
+scrcpy explicit : android-tools ffmpeg sdl3 glibc libusb
+sdbus-cpp dep : expat systemd-libs
+sdl12-compat dep : sdl2 glu
+sdl2-compat dep : sdl3 glibc
+sdl3 dep : glibc libxext libxrender libx11 libgl libxcursor hidapi libusb
+seatd dep : systemd-libs
+sed dep : glibc acl
+semver dep : nodejs
+serd dep : glibc
+serf dep : apr-util krb5
+shaderc dep : glibc glslang libgcc libstdc++ spirv-tools
+shadow dep : glibc acl libacl.so=1-64 audit libaudit.so=1-64 libxcrypt libcrypt.so=2-64 pam libpam.so=0-64 libpam_misc.so=0-64
+shared-mime-info dep : libxml2 glib2 glibc libstdc++ libgcc
+shiboken6 dep : glibc libgcc libstdc++ python
+simdjson dep : libgcc libstdc++
+simdutf dep : glibc libgcc libstdc++
+slang dep : pcre glibc zlib
+slurp dep : cairo wayland libxkbcommon
+snappy dep : glibc libstdc++
+sndio dep : alsa-lib glibc libbsd
+socat explicit : glibc openssl libssl.so=4-64 readline libreadline.so=8-64
+sof-firmware explicit : 
+sord dep : glibc pcre2 serd libserd-0.so=0-64 zix libzix-0.so=0-64
+source-highlight dep : bash boost-libs
+spandsp dep : glibc libjpeg-turbo libtiff
+spdlog dep : glibc libfmt.so=12-64 libgcc libstdc++
+speex dep : glibc libogg speexdsp libogg.so=0-64 libspeexdsp.so=1-64
+speexdsp dep : glibc
+spirv-tools dep : libstdc++ glibc sh
+sqlite dep : readline zlib glibc
+sratom dep : glibc serd libserd-0.so=0-64 sord libsord-0.so=0-64 lv2
+srt dep : bash glibc libgcc libstdc++ openssl
+startup-notification dep : glibc libx11 libxcb xcb-util
+stk dep : alsa-lib libasound.so=2-64 gcc-libs glibc jack libjack.so=0-64
+strace explicit : glibc libunwind
+subversion dep : apr apr-util bash dbus expat file libgcc libstdc++ glibc libsasl libutf8proc lz4 serf sqlite zlib
+sudo dep : glibc openssl pam libldap zlib libcrypto.so=4-64 libssl.so=4-64
+suitesparse dep : blas glibc gmp lapack libgcc libgomp libstdc++ mpfr
+surge-xt-common dep : 
+surge-xt-standalone explicit : surge-xt-common=1.3.4 hicolor-icon-theme alsa-lib glibc libgcc libstdc++ cairo fontconfig freetype2 libx11 libxcb libxkbcommon-x11 xcb-util xcb-util-cursor xcb-util-image xcb-util-keysyms xcb-util-renderutil xdg-utils fmt libsamplerate
+svt-av1 dep : glibc
+sway explicit : cairo gdk-pixbuf2 libevdev.so=2-64 libinput libjson-c.so=5-64 libpixman-1.so=0-64 libudev.so=1-64 libwayland-server.so=0-64 libxcb libxkbcommon.so=0-64 pango pcre2 ttf-font wlroots0.20 xcb-util-wm
+sway-contrib explicit : grim jq libnotify python python-i3ipc slurp sway wl-clipboard
+sway-resize explicit : cairo wayland libxkbcommon jansson
+sway-resize-debug dep : 
+swaybg explicit : wayland cairo gdk-pixbuf2
+swaylock dep : cairo libxkbcommon pam wayland gdk-pixbuf2
+syncthing explicit : glibc sqlite libsqlite3.so=0-64
+sysstat explicit : glibc lm_sensors
+systemd dep : systemd-libs=262.2 acl bash cryptsetup dbus dbus-units glibc kbd kmod hwdata libgcrypt libxcrypt libidn2 lz4 pam libelf libgcc libseccomp util-linux xz pcre2 audit openssl
+systemd-libs dep : glibc libgcc libgcc_s.so=1-64 libgcrypt lz4 xz zstd
+systemd-sysvcompat dep : systemd=262.2
+taglib dep : glibc libgcc libstdc++ sh zlib
+tar dep : glibc acl
+task explicit : util-linux gnutls
+tcl dep : zlib
+texinfo dep : ncurses gzip perl sh
+thunar explicit : desktop-file-utils libexif hicolor-icon-theme libnotify pcre2 libgudev exo libxfce4util libxfce4ui
+thunar-archive-plugin dep : thunar hicolor-icon-theme
+tiled explicit : qt6-base libgl gtk-update-icon-cache shared-mime-info desktop-file-utils libxkbcommon-x11 qt6-declarative qt6-svg zstd
+time explicit : glibc
+timew explicit : 
+tinysparql dep : avahi glib2 glibc icu json-glib libgcc libsoup3 libstemmer libxml2 sqlite
+tk dep : tcl libxss libxft
+tmux explicit : libevent libevent_core-2.1.so=7-64 libutempter ncurses libncursesw.so=6-64 systemd-libs libsystemd.so=0-64
+tor dep : bash glibc libcap libcap.so=2-64 libevent libevent-2.1.so=7-64 libseccomp libseccomp.so=2-64 openssl libcrypto.so=4-64 libssl.so=4-64 systemd libsystemd.so=0-64 xz liblzma.so=5-64 zlib libz.so=1-64 zstd libzstd.so=1-64
+torbrowser-launcher explicit : dbus-glib gnupg hicolor-icon-theme pyside6 python python-gpgme python-packaging python-pysocks python-requests tor
+tpm2-tss dep : curl glibc json-c openssl util-linux-libs libjson-c.so=5-64
+tree explicit : glibc
+tslib dep : glibc
+ttf-dejavu dep : 
+ttf-dejavu-nerd explicit : 
+ttf-liberation dep : 
+ttf-roboto dep : 
+twolame dep : glibc libsndfile
+tzdata dep : 
+uchardet dep : glibc libgcc libstdc++
+udiskie explicit : udisks2 python python-gobject python-yaml python-docopt gtk3 libnotify
+udisks2 dep : acl libacl.so=1-64 dbus glib2 libgio-2.0.so=0-64 libglib-2.0.so=0-64 libgmodule-2.0.so=0-64 libgobject-2.0.so=0-64 glibc libblockdev libbd_utils.so=3-64 libblockdev.so=3-64 libblockdev-crypto libblockdev-fs libblockdev-mdraid libblockdev-loop libblockdev-nvme libblockdev-part libblockdev-smart libblockdev-swap libgcc libgudev libgudev-1.0.so=0-64 polkit libpolkit-agent-1.so=0-64 libpolkit-gobject-1.so=0-64 systemd-libs libsystemd.so=0-64 util-linux-libs libblkid.so=1-64 libmount.so=1-64 libuuid.so=1-64
+unicode-character-database explicit : 
+unzip explicit : bzip2 bash
+upower dep : glib2 glibc libgcc libgudev libimobiledevice libplist polkit libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64
+usbutils explicit : glibc hwdata libusb libusb-1.0.so=0-64 systemd-libs libudev.so=1-64
+usd dep : alembic draco embree glew libgcc libstdc++ glibc imath jemalloc libjemalloc.so=2-64 libglvnd libGL.so=1-64 libx11 libxt materialx ninja onetbb opencolorio openexr openimageio openshadinglanguage opensubdiv openvdb pyside6 python python-jinja python-numpy python-opengl
+util-linux dep : util-linux-libs=2.42.4 coreutils file libmagic.so=1-64 glibc libcap-ng libgcc libgcc_s.so=1-64 libxcrypt libcrypt.so=2-64 ncurses libncursesw.so=6-64 pam readline shadow systemd-libs libsystemd.so=0-64 libudev.so=1-64 zlib
+util-linux-libs dep : glibc sqlite
+v4l-utils dep : hicolor-icon-theme libgcc libbpf libjpeg-turbo systemd-libs json-c
+vamp-plugin-sdk dep : glibc libgcc libstdc++
+vapoursynth dep : glibc libgcc libstdc++ libzimg.so=2-64 python
+vid.stab dep : glibc libgcc libgomp
+vim explicit : vim-runtime=9.2.1178-1 gpm acl glibc libgcrypt zlib
+vim-runtime dep : 
+vlc explicit : bash hicolor-icon-theme vlc-gui-qt=3.0.24
+vlc-cli dep : bash glibc libvlc libvlc.so=5-64 vlc-plugins-base=3.0.24
+vlc-gui-qt dep : bash glibc libgcc libstdc++ libvlc libvlccore.so=9-64 libx11 qt6-base qt6-svg vlc-cli=3.0.24 vlc-plugin-lua=3.0.24 vlc-plugin-pulse=3.0.24 vlc-plugins-base=3.0.24 vlc-plugins-video-output=3.0.24 wayland
+vlc-plugin-a52dec dep : a52dec glibc libvlc libvlccore.so=9-64
+vlc-plugin-alsa dep : alsa-lib glibc libvlc libvlccore.so=9-64
+vlc-plugin-archive dep : glibc libarchive libvlc libvlccore.so=9-64
+vlc-plugin-dav1d dep : dav1d glibc libvlc libvlccore.so=9-64
+vlc-plugin-dbus dep : dbus glibc libvlc libvlccore.so=9-64
+vlc-plugin-dbus-screensaver dep : dbus glibc libvlc libvlccore.so=9-64
+vlc-plugin-faad2 dep : faad2 glibc libvlc libvlccore.so=9-64
+vlc-plugin-flac dep : flac glibc libvlc libvlccore.so=9-64
+vlc-plugin-fluidsynth explicit : fluidsynth glibc libvlc libvlccore.so=9-64 vlc-plugins-base
+vlc-plugin-gnutls dep : glibc gnutls libvlc libvlccore.so=9-64
+vlc-plugin-inflate dep : glibc libvlc libvlccore.so=9-64 zlib
+vlc-plugin-journal dep : glibc libvlc libvlccore.so=9-64 systemd-libs
+vlc-plugin-jpeg dep : glibc libjpeg-turbo libvlc libvlccore.so=9-64
+vlc-plugin-lua dep : glibc libgcc libvlc libvlccore.so=9-64 lua51 vlc-plugins-base
+vlc-plugin-matroska dep : glibc libebml libgcc libmatroska libstdc++ libvlc libvlccore.so=9-64 zlib vlc-plugins-base
+vlc-plugin-mpg123 dep : glibc mpg123 libvlc libvlccore.so=9-64
+vlc-plugin-ogg dep : glibc libogg libvlc libvlccore.so=9-64 libvorbis
+vlc-plugin-opus dep : glibc opus libvlc libvlccore.so=9-64
+vlc-plugin-png dep : glibc libpng libvlc libvlccore.so=9-64
+vlc-plugin-pulse dep : glibc libpulse libvlc libvlccore.so=9-64 vlc-plugins-base
+vlc-plugin-shout dep : glibc libshout libvlc libvlccore.so=9-64
+vlc-plugin-speex dep : glibc libvlc libvlccore.so=9-64 speex speexdsp
+vlc-plugin-tag dep : glibc libgcc libstdc++ libvlc libvlccore.so=9-64 taglib
+vlc-plugin-theora dep : glibc libtheora libvlc libvlccore.so=9-64
+vlc-plugin-twolame dep : glibc libvlc libvlccore.so=9-64 twolame
+vlc-plugin-vorbis dep : glibc libvlc libvlccore.so=9-64 libvorbis
+vlc-plugin-vpx dep : glibc libvlc libvlccore.so=9-64 libvpx
+vlc-plugin-xml dep : glibc libvlc libvlccore.so=9-64 libxml2
+vlc-plugins-base dep : glibc libgcc libstdc++ librist libvlc libvlccore.so=9-64 vlc-plugin-alsa vlc-plugin-a52dec vlc-plugin-archive vlc-plugin-dav1d vlc-plugin-dbus vlc-plugin-dbus-screensaver vlc-plugin-faad2 vlc-plugin-flac vlc-plugin-gnutls vlc-plugin-inflate vlc-plugin-jpeg vlc-plugin-journal vlc-plugin-matroska vlc-plugin-mpg123 vlc-plugin-ogg vlc-plugin-opus vlc-plugin-png vlc-plugin-shout vlc-plugin-speex vlc-plugin-tag vlc-plugin-theora vlc-plugin-twolame vlc-plugin-vorbis vlc-plugin-vpx vlc-plugin-xml zlib
+vlc-plugins-video-output dep : glibc libgcc libglvnd libva libvlc libvlccore.so=9-64 libx11 libxcb wayland xcb-util-keysyms
+vmaf dep : glibc libgcc libstdc++
+volume_key dep : cryptsetup glib2 glibc gpgme nspr nss util-linux-libs
+vulkan-icd-loader dep : glibc
+vulkan-intel explicit : expat glibc libdisplay-info libdrm libgcc libstdc++ libx11 libxcb libxshmfence spirv-tools systemd-libs vulkan-icd-loader vulkan-mesa-implicit-layers wayland xcb-util-keysyms zlib zstd
+vulkan-mesa-implicit-layers dep : glibc libdrm libxcb wayland
+vulkan-tools dep : glibc libgcc libstdc++ libx11 libxcb vulkan-icd-loader wayland
+waybar explicit : atkmm cairomm fmt glib2 glibc glibmm gpsd gtk-layer-shell gtk3 gtkmm3 jack jsoncpp libdbusmenu-gtk3 libevdev libgcc libinput libmm-glib libmpdclient libnl libpipewire libpulse libsigc++ libstdc++ libwireplumber libxkbcommon playerctl sndio spdlog systemd-libs upower wayland libatkmm-1.6.so=1-64 libcairomm-1.0.so=1-64 libgtk-3.so=0-64 libjack.so=0-64 libjsoncpp.so=27-64 libpipewire-0.3.so=0-64 libsndio.so=9-64 libspdlog.so=1.17-64 libudev.so=1-64 libupower-glib.so=3-64
+waycheck explicit : hicolor-icon-theme qt6-base>=6.5 wayland
+wayland dep : glibc libffi expat libxml2 default-cursors
+wayland-protocols dep : 
+wayvnc explicit : glibc jansson libaml.so=1-64 libdrm libneatvnc.so=1-64 libpixman-1.so=0-64 libxkbcommon.so=0-64 mesa wayland
+webkitgtk-6.0 dep : at-spi2-core atk bubblewrap cairo enchant expat fontconfig freetype2 gdk-pixbuf2 glib2 glibc gst-plugins-bad-libs gst-plugins-base-libs gstreamer gtk4 harfbuzz harfbuzz-icu hyphen icu lcms2 libatomic libavif libdrm libegl libepoxy libgcc libgcrypt libgl libgles libjpeg-turbo libjxl libmanette libpng libseccomp libsecret libsoup3 libstdc++ libsystemd libtasn1 libwebp libx11 libxml2 libxslt mesa openjpeg2 pango sqlite ttf-font wayland woff2 xdg-dbus-proxy zlib
+webrtc-audio-processing-1 dep : abseil-cpp glibc libgcc libstdc++
+wev explicit : wayland libxkbcommon
+which dep : bash glibc
+wireplumber dep : libwireplumber=0.5.19-1 glibc libgcc libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgio-2.0.so=0-64 libpipewire libpipewire-0.3.so=0-64 libsystemd.so=0-64 lua pipewire systemd-libs
+wl-clipboard explicit : glibc wayland
+wlr-randr explicit : wayland glibc
+wlroots0.20 dep : glibc libdisplay-info.so=3-64 libdrm libglvnd libinput liblcms2.so=2-64 libliftoff.so=0-64 libpixman-1.so=0-64 libseat.so=1-64 libudev.so=1-64 libvulkan.so=1-64 libwayland-client.so=0-64 libwayland-server.so=0-64 libxcb libxkbcommon.so=0-64 wayland-protocols opengl-driver xcb-util-errors xcb-util-renderutil xcb-util-wm
+woff2 dep : brotli glibc libgcc libstdc++
+woff2-font-awesome explicit : 
+words dep : 
+wpa_supplicant dep : glibc libdbus libnl openssl pcsclite readline
+x264 dep : glibc liblsmash.so=2-64
+x265 dep : glibc libgcc libstdc++
+xcb-imdkit dep : xcb-util xcb-util-keysyms
+xcb-proto dep : 
+xcb-util dep : libxcb glibc
+xcb-util-cursor dep : libxcb xcb-util-renderutil xcb-util-image glibc
+xcb-util-errors dep : libxcb
+xcb-util-image dep : libxcb xcb-util glibc
+xcb-util-keysyms dep : libxcb glibc
+xcb-util-renderutil dep : libxcb glibc
+xcb-util-wm dep : libxcb glibc
+xclip explicit : libxmu
+xdg-dbus-proxy dep : glib2 glibc libgcc
+xdg-desktop-portal dep : fuse3 gdk-pixbuf2 glib2 glibc gst-plugins-base-libs gstreamer json-glib libgcc libgudev libpipewire pipewire systemd systemd-libs
+xdg-desktop-portal-gtk dep : fontconfig gdk-pixbuf2 glib2 glibc gsettings-desktop-schemas gtk3 libgcc xdg-desktop-portal
+xdg-desktop-portal-wlr explicit : glibc grim libdrm libinih libpipewire mesa pipewire pipewire-session-manager slurp systemd-libs wayland xdg-desktop-portal
+xdg-user-dirs explicit : glibc
+xdg-utils explicit : sh file
+xf86-input-wacom explicit : libxi libxinerama libxrandr systemd-libs libx11 glibc
+xfconf dep : libxfce4util
+xkeyboard-config dep : 
+xmlsec dep : libxslt openssl gnutls nss libltdl nspr libxml2 glibc sh
+xorg-xprop dep : libx11 glibc
+xorg-xrandr dep : libxrandr libx11 glibc
+xorg-xset dep : libxmu libx11 libxext glibc
+xorgproto dep : 
+xvidcore dep : glibc
+xxhash dep : glibc
+xz dep : glibc sh
+yaml-cpp dep : glibc libgcc libstdc++
+ydotool explicit : glibc
+zed explicit : alsa-lib curl fontconfig git glib2 glibc libgcc libstdc++ libxcb libx11 libxkbcommon libxkbcommon-x11 nodejs>=18 npm sqlite vulkan-driver vulkan-icd-loader vulkan-tools wayland zstd libasound.so=2-64 libgio-2.0.so=0-64 libglib-2.0.so=0-64 libgobject-2.0.so=0-64 libgcc_s.so=1-64 libstdc++.so=6-64 libxkbcommon.so=0-64 libxkbcommon-x11.so=0-64 libsqlite3.so=0-64 libzstd.so=1-64
+zenity dep : glib2 glibc gtk4 hicolor-icon-theme libadwaita libgcc pango
+zeromq dep : glibc gnutls util-linux libsodium libpgm libgcc libstdc++
+zimg dep : glibc libgcc libstdc++
+zint dep : glibc libpng
+zip explicit : bzip2
+zita-alsa-pcmi dep : glibc libgcc libstdc++ libasound.so=2-64
+zita-convolver dep : fftw glibc libgcc libstdc++
+zita-resampler dep : glibc libgcc libstdc++
+zix dep : glibc
+zlib dep : glibc
+zlib-ng dep : glibc
+zstd dep : glibc libgcc libstdc++ zlib xz lz4
+zvbi dep : libpng libx11
+zxing-cpp dep : glibc libgcc libstdc++ zint
+zynaddsubfx explicit : fftw libgcc_s.so=1-64 libstdc++.so=6-64 glibc hicolor-icon-theme libglvnd libuv libx11 ttf-roboto zlib alsa-lib libasound.so=2-64 jack libjack.so=0-64 liblo liblo.so=7-64 mxml libmxml.so=1-64 portaudio libportaudio.so=2-64 rtosc librtosc.so=librtosc.so-64 librtosc-cpp.so=librtosc-cpp.so-64

@@ -82,6 +82,20 @@ TEST_CASE("Parsing", "[parsing]")
         CHECK(actual.BaseGraph::V() == 344);
     }
 
+    SECTION("example pacman")
+    {
+        // this example is way too big to make the expected graph, so I just want to check that it parses
+        std::ifstream example_file("../resources/packages_example_pacman.txt");
+
+        DepGraph actual;
+        example_file >> actual;
+
+        // std::cerr << "graph data:" << std::endl;
+        // std::cerr << actual;
+
+        CHECK(actual.BaseGraph::V() == 1355);
+    }
+
     SECTION("two-vertex loop")
     {
         std::string example = "a explicit : b\nb dep : a\n";

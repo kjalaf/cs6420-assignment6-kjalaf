@@ -1,3 +1,3 @@
 I used AI to...
 - pinpoint some bugs in my implement of Tarjan's algorithm
-- generate scripts to create test files from `apt`
+- generate scripts to create test files from `apt` and `pacman`
